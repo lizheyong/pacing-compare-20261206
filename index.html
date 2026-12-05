@@ -219,7 +219,7 @@
     function metrics(versions) {
       const columns = [{key: 'name', label: '版本'}];
       for (const key of metricNames) {
-        columns.push({key, label: timeMetrics.has(key) ? key + '（秒）' : key});
+        columns.push({key, label: timeMetrics.has(key) ? key.replace(/秒$/, '') + '（秒）' : key});
       }
       for (const [key, label] of Object.entries(data.dimension_names)) {
         const scores = versions.map(version => version.judge?.[key]).filter(Number.isFinite);
@@ -269,8 +269,19 @@
       const playLabel = '一起播放';
       let generation = 0;
       let active = [];
+      let syncTimer;
+      const alignPlayers = () => {
+        const [leader, ...followers] = active;
+        if (!leader || leader.paused || leader.seeking || leader.readyState < 2) return;
+        for (const video of followers) {
+          if (video.paused || video.seeking || video.readyState < 2) continue;
+          const time = Math.min(leader.currentTime, video.duration);
+          if (Math.abs(video.currentTime - time) > 0.35) video.currentTime = time;
+        }
+      };
       const stop = () => {
         generation++;
+        clearInterval(syncTimer);
         active.forEach(video => video.pause());
         active = [];
         button.textContent = playLabel;
@@ -286,6 +297,7 @@
         const time = first.ended ? 0 : first.currentTime;
         status.textContent = '';
         button.textContent = '一起暂停';
+        syncTimer = setInterval(alignPlayers, 500);
         const results = await Promise.allSettled(active.map((video, index) => {
           loadVideo(video);
           video.muted = index !== 0;
