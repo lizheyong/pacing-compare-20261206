@@ -1,0 +1,841 @@
+{
+ "title": "换壳剧节奏实验 · 五部剧成片对比",
+ "date": "2026-12-06",
+ "dramas": [
+  {
+   "key": "孙女",
+   "title": "自家医院不收的孙女",
+   "language": "印尼语",
+   "original_seconds": 78.0,
+   "originals": [
+    {
+     "name": "original-1",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/original-1.mp4"
+    }
+   ],
+   "versions": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "how": "现在线上的成片（制作流程未改）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/A.mp4",
+     "seconds": 109,
+     "judge": {
+      "overall": 3.33,
+      "rhythm": 3.33,
+      "continuity": 3.33,
+      "performance": 4.33,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 13,
+     "shots": null,
+     "mid_scene_seams": null
+    },
+    {
+     "id": "auto-gemini",
+     "name": "v1",
+     "how": "自动流程第一版：看原片→对齐→按戏切段→逐段分镜，切在哪、每段几秒、几镜都由模型定",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-gemini.mp4",
+     "seconds": 80,
+     "judge": {
+      "overall": 6.67,
+      "rhythm": 7.0,
+      "continuity": 5.67,
+      "performance": 6.33,
+      "n": 3,
+      "first": 2
+     },
+     "segments": 12,
+     "shots": 35,
+     "mid_scene_seams": 1
+    },
+    {
+     "id": "auto-gemini-v3",
+     "name": "v3 借时间",
+     "how": "切段和每段秒数改成代码规则；剧本写得粗的无台词情绪戏，按原片演了多久借时间（最多 3 倍）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-gemini-v3.mp4",
+     "seconds": 89,
+     "judge": {
+      "overall": 5.67,
+      "rhythm": 6.33,
+      "continuity": 4.67,
+      "performance": 6.0,
+      "n": 3,
+      "first": 1
+     },
+     "segments": 14,
+     "shots": 40,
+     "mid_scene_seams": 3
+    },
+    {
+     "id": "auto-gemini-v4",
+     "name": "v4 照原片拍子",
+     "how": "v3 的切段不动，只改分镜：情绪戏给出原片的拍子清单，分镜逐拍对上",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-gemini-v4.mp4",
+     "seconds": 92,
+     "judge": {
+      "overall": 4.67,
+      "rhythm": 5.33,
+      "continuity": 4.33,
+      "performance": 5.33,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 14,
+     "shots": 43,
+     "mid_scene_seams": 3
+    },
+    {
+     "id": "auto-gemini-v4-long",
+     "name": "v4 长段",
+     "how": "同 v4，但同一场戏一段最长 30 秒（跨场仍 ≤15 秒），接缝更少",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-gemini-v4-long.mp4",
+     "seconds": 88,
+     "judge": {
+      "overall": 5.33,
+      "rhythm": 6.0,
+      "continuity": 5.33,
+      "performance": 5.67,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 12,
+     "shots": 43,
+     "mid_scene_seams": 1
+    }
+   ],
+   "swap": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/A.mp4",
+     "judge": {
+      "overall": 4.17,
+      "rhythm": 4.0,
+      "continuity": 4.17,
+      "performance": 4.67,
+      "n": 3,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-gemini-v2",
+     "name": "全程 Gemini",
+     "how": "切段、分镜都用 Gemini",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-gemini-v2.mp4",
+     "judge": {
+      "overall": 6.33,
+      "rhythm": 6.67,
+      "continuity": 5.5,
+      "performance": 6.33,
+      "n": 3,
+      "first": 1
+     }
+    },
+    {
+     "id": "auto-deepseek-v2",
+     "name": "全程 DeepSeek",
+     "how": "切段、分镜都用 DeepSeek",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-deepseek-v2.mp4",
+     "judge": {
+      "overall": 5.75,
+      "rhythm": 6.0,
+      "continuity": 5.0,
+      "performance": 6.0,
+      "n": 2,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-planD-shotG-v2",
+     "name": "DeepSeek 切段 + Gemini 分镜",
+     "how": "切段用 DeepSeek，分镜用 Gemini",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-planD-shotG-v2.mp4",
+     "judge": {
+      "overall": 6.67,
+      "rhythm": 7.0,
+      "continuity": 6.33,
+      "performance": 6.67,
+      "n": 3,
+      "first": 2
+     }
+    },
+    {
+     "id": "auto-planG-shotD-v2",
+     "name": "Gemini 切段 + DeepSeek 分镜",
+     "how": "切段用 Gemini，分镜用 DeepSeek",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-planG-shotD-v2.mp4",
+     "judge": {
+      "overall": 5.83,
+      "rhythm": 6.5,
+      "continuity": 4.83,
+      "performance": 6.33,
+      "n": 3,
+      "first": 0
+     }
+    }
+   ],
+   "timecode": {
+    "A": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/A.mp4",
+    "B": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/B.mp4"
+   }
+  },
+  {
+   "key": "crazyrich",
+   "title": "Crazy Rich Palsu",
+   "language": "印尼语",
+   "original_seconds": 100.8,
+   "originals": [
+    {
+     "name": "original-1",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/original-1.mp4"
+    },
+    {
+     "name": "original-2",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/original-2.mp4"
+    }
+   ],
+   "versions": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "how": "现在线上的成片（制作流程未改）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/A.mp4",
+     "seconds": 193,
+     "judge": {
+      "overall": 3.25,
+      "rhythm": 3.0,
+      "continuity": 3.75,
+      "performance": 4.0,
+      "n": 2,
+      "first": 0
+     },
+     "segments": 19,
+     "shots": null,
+     "mid_scene_seams": null
+    },
+    {
+     "id": "auto-gemini",
+     "name": "v1",
+     "how": "自动流程第一版：看原片→对齐→按戏切段→逐段分镜，切在哪、每段几秒、几镜都由模型定",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-gemini.mp4",
+     "seconds": 92,
+     "judge": {
+      "overall": 7.0,
+      "rhythm": 7.0,
+      "continuity": 6.17,
+      "performance": 6.5,
+      "n": 3,
+      "first": 3
+     },
+     "segments": 8,
+     "shots": 35,
+     "mid_scene_seams": 3
+    },
+    {
+     "id": "auto-gemini-v3",
+     "name": "v3 借时间",
+     "how": "切段和每段秒数改成代码规则；剧本写得粗的无台词情绪戏，按原片演了多久借时间（最多 3 倍）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-gemini-v3.mp4",
+     "seconds": 98,
+     "judge": {
+      "overall": 5.17,
+      "rhythm": 6.0,
+      "continuity": 4.67,
+      "performance": 5.5,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 9,
+     "shots": 39,
+     "mid_scene_seams": 4
+    },
+    {
+     "id": "auto-gemini-v4",
+     "name": "v4 照原片拍子",
+     "how": "v3 的切段不动，只改分镜：情绪戏给出原片的拍子清单，分镜逐拍对上",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-gemini-v4.mp4",
+     "seconds": 98,
+     "judge": {
+      "overall": 5.17,
+      "rhythm": 5.17,
+      "continuity": 5.0,
+      "performance": 5.5,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 9,
+     "shots": 49,
+     "mid_scene_seams": 4
+    },
+    {
+     "id": "auto-gemini-v4-long",
+     "name": "v4 长段",
+     "how": "同 v4，但同一场戏一段最长 30 秒（跨场仍 ≤15 秒），接缝更少",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-gemini-v4-long.mp4",
+     "seconds": 94,
+     "judge": {
+      "overall": 5.67,
+      "rhythm": 6.17,
+      "continuity": 6.0,
+      "performance": 5.5,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 6,
+     "shots": 39,
+     "mid_scene_seams": 1
+    }
+   ],
+   "swap": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/A.mp4",
+     "judge": {
+      "overall": 3.33,
+      "rhythm": 3.0,
+      "continuity": 4.0,
+      "performance": 4.0,
+      "n": 3,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-gemini-v2",
+     "name": "全程 Gemini",
+     "how": "切段、分镜都用 Gemini",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-gemini-v2.mp4",
+     "judge": {
+      "overall": 6.67,
+      "rhythm": 7.0,
+      "continuity": 6.33,
+      "performance": 6.67,
+      "n": 3,
+      "first": 2
+     }
+    },
+    {
+     "id": "auto-deepseek-v2",
+     "name": "全程 DeepSeek",
+     "how": "切段、分镜都用 DeepSeek",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-deepseek-v2.mp4",
+     "judge": {
+      "overall": 5.17,
+      "rhythm": 6.0,
+      "continuity": 4.67,
+      "performance": 5.33,
+      "n": 3,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-planD-shotG-v2",
+     "name": "DeepSeek 切段 + Gemini 分镜",
+     "how": "切段用 DeepSeek，分镜用 Gemini",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-planD-shotG-v2.mp4",
+     "judge": {
+      "overall": 6.5,
+      "rhythm": 6.67,
+      "continuity": 6.0,
+      "performance": 6.33,
+      "n": 3,
+      "first": 1
+     }
+    },
+    {
+     "id": "auto-planG-shotD-v2",
+     "name": "Gemini 切段 + DeepSeek 分镜",
+     "how": "切段用 Gemini，分镜用 DeepSeek",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-planG-shotD-v2.mp4",
+     "judge": {
+      "overall": 4.17,
+      "rhythm": 5.33,
+      "continuity": 4.33,
+      "performance": 5.0,
+      "n": 3,
+      "first": 0
+     }
+    }
+   ],
+   "timecode": {
+    "A": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/A.mp4",
+    "B": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/B.mp4"
+   }
+  },
+  {
+   "key": "月神",
+   "title": "月神归来：族群不认你",
+   "language": "英语",
+   "original_seconds": 119.5,
+   "originals": [
+    {
+     "name": "original-1",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/original-1.mp4"
+    },
+    {
+     "name": "original-2",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/original-2.mp4"
+    }
+   ],
+   "versions": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "how": "现在线上的成片（制作流程未改）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/A.mp4",
+     "seconds": 174,
+     "judge": {
+      "overall": 3.0,
+      "rhythm": 3.0,
+      "continuity": 3.0,
+      "performance": 4.0,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 17,
+     "shots": null,
+     "mid_scene_seams": null
+    },
+    {
+     "id": "auto-gemini",
+     "name": "v1",
+     "how": "自动流程第一版：看原片→对齐→按戏切段→逐段分镜，切在哪、每段几秒、几镜都由模型定",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-gemini.mp4",
+     "seconds": 124,
+     "judge": {
+      "overall": 6.67,
+      "rhythm": 6.67,
+      "continuity": 5.33,
+      "performance": 6.33,
+      "n": 3,
+      "first": 2
+     },
+     "segments": 12,
+     "shots": 51,
+     "mid_scene_seams": 10
+    },
+    {
+     "id": "auto-gemini-v3",
+     "name": "v3 借时间",
+     "how": "切段和每段秒数改成代码规则；剧本写得粗的无台词情绪戏，按原片演了多久借时间（最多 3 倍）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-gemini-v3.mp4",
+     "seconds": 148,
+     "judge": {
+      "overall": 6.33,
+      "rhythm": 6.33,
+      "continuity": 5.0,
+      "performance": 6.33,
+      "n": 3,
+      "first": 1
+     },
+     "segments": 12,
+     "shots": 60,
+     "mid_scene_seams": 10
+    },
+    {
+     "id": "auto-gemini-v4",
+     "name": "v4 照原片拍子",
+     "how": "v3 的切段不动，只改分镜：情绪戏给出原片的拍子清单，分镜逐拍对上",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-gemini-v4.mp4",
+     "seconds": 148,
+     "judge": {
+      "overall": 5.0,
+      "rhythm": 6.0,
+      "continuity": 4.33,
+      "performance": 6.0,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 12,
+     "shots": 65,
+     "mid_scene_seams": 10
+    },
+    {
+     "id": "auto-gemini-v4-long",
+     "name": "v4 长段",
+     "how": "同 v4，但同一场戏一段最长 30 秒（跨场仍 ≤15 秒），接缝更少",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-gemini-v4-long.mp4",
+     "seconds": 144,
+     "judge": {
+      "overall": 4.0,
+      "rhythm": 5.0,
+      "continuity": 4.0,
+      "performance": 4.67,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 7,
+     "shots": 54,
+     "mid_scene_seams": 5
+    }
+   ],
+   "swap": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/A.mp4",
+     "judge": {
+      "overall": 3.67,
+      "rhythm": 3.67,
+      "continuity": 3.17,
+      "performance": 4.17,
+      "n": 3,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-gemini-v2",
+     "name": "全程 Gemini",
+     "how": "切段、分镜都用 Gemini",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-gemini-v2.mp4",
+     "judge": {
+      "overall": 6.67,
+      "rhythm": 6.83,
+      "continuity": 5.67,
+      "performance": 6.33,
+      "n": 3,
+      "first": 2
+     }
+    },
+    {
+     "id": "auto-deepseek-v2",
+     "name": "全程 DeepSeek",
+     "how": "切段、分镜都用 DeepSeek",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-deepseek-v2.mp4",
+     "judge": {
+      "overall": 4.67,
+      "rhythm": 5.17,
+      "continuity": 4.0,
+      "performance": 5.17,
+      "n": 3,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-planD-shotG-v2",
+     "name": "DeepSeek 切段 + Gemini 分镜",
+     "how": "切段用 DeepSeek，分镜用 Gemini",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-planD-shotG-v2.mp4",
+     "judge": {
+      "overall": 5.25,
+      "rhythm": 6.0,
+      "continuity": 4.75,
+      "performance": 5.75,
+      "n": 2,
+      "first": 0
+     }
+    },
+    {
+     "id": "auto-planG-shotD-v2",
+     "name": "Gemini 切段 + DeepSeek 分镜",
+     "how": "切段用 Gemini，分镜用 DeepSeek",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-planG-shotD-v2.mp4",
+     "judge": {
+      "overall": 6.33,
+      "rhythm": 6.33,
+      "continuity": 5.5,
+      "performance": 6.33,
+      "n": 3,
+      "first": 1
+     }
+    }
+   ],
+   "timecode": {
+    "A": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/A.mp4",
+    "B": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/B.mp4"
+   }
+  },
+  {
+   "key": "新娘",
+   "title": "新娘的回合",
+   "language": "英语",
+   "original_seconds": 60.0,
+   "originals": [
+    {
+     "name": "original-1",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/original-1.mp4"
+    }
+   ],
+   "versions": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "how": "现在线上的成片（制作流程未改）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/A.mp4",
+     "seconds": 110,
+     "judge": {
+      "overall": 3.83,
+      "rhythm": 3.5,
+      "continuity": 3.33,
+      "performance": 4.0,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 10,
+     "shots": null,
+     "mid_scene_seams": null
+    },
+    {
+     "id": "auto-gemini",
+     "name": "v1",
+     "how": "自动流程第一版：看原片→对齐→按戏切段→逐段分镜，切在哪、每段几秒、几镜都由模型定",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini.mp4",
+     "seconds": 71,
+     "judge": {
+      "overall": 5.5,
+      "rhythm": 6.33,
+      "continuity": 5.0,
+      "performance": 5.67,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 6,
+     "shots": 28,
+     "mid_scene_seams": 2
+    },
+    {
+     "id": "auto-gemini-v3",
+     "name": "v3 借时间",
+     "how": "切段和每段秒数改成代码规则；剧本写得粗的无台词情绪戏，按原片演了多久借时间（最多 3 倍）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini-v3.mp4",
+     "seconds": 91,
+     "judge": {
+      "overall": 6.83,
+      "rhythm": 6.67,
+      "continuity": 6.5,
+      "performance": 6.67,
+      "n": 3,
+      "first": 3
+     },
+     "segments": 7,
+     "shots": 35,
+     "mid_scene_seams": 3
+    },
+    {
+     "id": "auto-gemini-v4",
+     "name": "v4 照原片拍子",
+     "how": "v3 的切段不动，只改分镜：情绪戏给出原片的拍子清单，分镜逐拍对上",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini-v4.mp4",
+     "seconds": 95,
+     "judge": {
+      "overall": 6.0,
+      "rhythm": 6.0,
+      "continuity": 5.5,
+      "performance": 6.0,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 7,
+     "shots": 46,
+     "mid_scene_seams": 3
+    },
+    {
+     "id": "auto-gemini-v4-long",
+     "name": "v4 长段",
+     "how": "同 v4，但同一场戏一段最长 30 秒（跨场仍 ≤15 秒），接缝更少",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini-v4-long.mp4",
+     "seconds": 92,
+     "judge": {
+      "overall": 5.83,
+      "rhythm": 6.17,
+      "continuity": 5.0,
+      "performance": 6.0,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 4,
+     "shots": 49,
+     "mid_scene_seams": 0
+    }
+   ]
+  },
+  {
+   "key": "虾价",
+   "title": "Harga Sekilo Udang（每公斤虾的价）",
+   "language": "印尼语",
+   "original_seconds": 89.0,
+   "originals": [
+    {
+     "name": "original-1",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/original-1.mp4"
+    }
+   ],
+   "versions": [
+    {
+     "id": "A",
+     "name": "线上现状",
+     "how": "现在线上的成片（制作流程未改）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/A.mp4",
+     "seconds": 126,
+     "judge": {
+      "overall": 3.5,
+      "rhythm": 3.5,
+      "continuity": 3.83,
+      "performance": 4.33,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 12,
+     "shots": null,
+     "mid_scene_seams": null
+    },
+    {
+     "id": "auto-gemini",
+     "name": "v1",
+     "how": "自动流程第一版：看原片→对齐→按戏切段→逐段分镜，切在哪、每段几秒、几镜都由模型定",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/auto-gemini.mp4",
+     "seconds": 99,
+     "judge": {
+      "overall": 5.0,
+      "rhythm": 5.5,
+      "continuity": 4.33,
+      "performance": 5.67,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 7,
+     "shots": 42,
+     "mid_scene_seams": 6
+    },
+    {
+     "id": "auto-gemini-v3",
+     "name": "v3 借时间",
+     "how": "切段和每段秒数改成代码规则；剧本写得粗的无台词情绪戏，按原片演了多久借时间（最多 3 倍）",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/auto-gemini-v3.mp4",
+     "seconds": 104,
+     "judge": {
+      "overall": 6.5,
+      "rhythm": 6.5,
+      "continuity": 6.17,
+      "performance": 6.5,
+      "n": 3,
+      "first": 2
+     },
+     "segments": 9,
+     "shots": 44,
+     "mid_scene_seams": 8
+    },
+    {
+     "id": "auto-gemini-v4",
+     "name": "v4 照原片拍子",
+     "how": "v3 的切段不动，只改分镜：情绪戏给出原片的拍子清单，分镜逐拍对上",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/auto-gemini-v4.mp4",
+     "seconds": 104,
+     "judge": {
+      "overall": 5.0,
+      "rhythm": 5.67,
+      "continuity": 4.0,
+      "performance": 5.33,
+      "n": 3,
+      "first": 0
+     },
+     "segments": 9,
+     "shots": 44,
+     "mid_scene_seams": 8
+    },
+    {
+     "id": "auto-gemini-v4-long",
+     "name": "v4 长段",
+     "how": "同 v4，但同一场戏一段最长 30 秒（跨场仍 ≤15 秒），接缝更少",
+     "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/auto-gemini-v4-long.mp4",
+     "seconds": 101,
+     "judge": {
+      "overall": 6.5,
+      "rhythm": 6.5,
+      "continuity": 5.67,
+      "performance": 6.17,
+      "n": 3,
+      "first": 1
+     },
+     "segments": 5,
+     "shots": 44,
+     "mid_scene_seams": 4
+    }
+   ]
+  }
+ ],
+ "scene": {
+  "drama": "新娘",
+  "original_seconds": 40.3,
+  "beats": [
+   "1. 0.0–1.9s 新娘坐在梳妆台前沉重喘息，助理低头看着她，左侧两位伴娘冷眼旁观",
+   "2. 1.9–5.5s 助理手持黄色皮尺先低头查看，随后边说话边将皮尺慢条斯理地卷收起来",
+   "3. 5.5–8.4s 金发伴娘斜眼瞥向新娘方向，压低声音对身旁同伴说风凉话",
+   "4. 8.4–13.8s 情敌推门走进化妆间，踩着高跟鞋径直走到新娘身后停住并微微俯身打量",
+   "5. 13.8–16.5s 情敌捏着房卡将其轻拍在大理石台面上，手指顺势按住展示",
+   "6. 16.5–20.6s 情敌俯身把脸贴近新娘左肩与耳畔低语炫耀",
+   "7. 20.6–22.1s 新娘的手死死扣住椅边并用力攥紧成拳",
+   "8. 22.1–24.4s 情敌居高临下瞥了新娘一眼，满意地转身踩着高跟鞋扬长而去；助理全程冷眼目送",
+   "9. 24.4–28.0s 新娘伸手滑过桌面拿起房卡翻面，露出背面红字手写留言",
+   "10. 28.0–29.7s 新娘猛地双手抓向自己胸前的婚纱用力撕扯，身体失控前倾",
+   "11. 29.7–30.8s 新娘失控挥臂将台面上的香水瓶与瓶罐全部扫落",
+   "12. 30.8–31.6s 新娘的手继续横扫，把剩余化妆品与饰品全部打飞落地",
+   "13. 31.6–32.5s 新娘重摔在地，婚纱裙摆大片翻开撕裂；后方助理吓得双手捂嘴僵在原地",
+   "14. 32.5–33.4s 两人同时双手捂嘴，震惊地盯着倒地的新娘",
+   "15. 33.4–35.1s 新娘在地板上蜷缩挣扎，双手抓扯胸前婚纱，放声嘶吼大哭",
+   "16. 35.1–37.3s 新娘在地上绝望地抓挠撕扯破损的婚纱裙摆；后方助理见状转身拔腿跑出房间",
+   "17. 37.3–38.6s 新娘双手撑地，一边抽泣喘息一边吃力地把沉重身体顶起来",
+   "18. 38.6–40.3s 新娘扶住梳妆台借力站稳，拖着破损婚纱仓皇跑出化妆间"
+  ],
+  "versions": [
+   {
+    "name": "v1",
+    "seconds": 20.2,
+    "start": 14.1,
+    "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini.mp4",
+    "overall": 3.5
+   },
+   {
+    "name": "v3 借时间",
+    "seconds": 28.2,
+    "start": 13.1,
+    "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini-v3.mp4",
+    "overall": 4.67
+   },
+   {
+    "name": "v4 照原片拍子",
+    "seconds": 32.2,
+    "start": 13.1,
+    "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini-v4.mp4",
+    "overall": 5.5
+   },
+   {
+    "name": "v4 长段",
+    "seconds": 30.1,
+    "start": 13.1,
+    "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini-v4-long.mp4",
+    "overall": 6.5
+   }
+  ],
+  "original_url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/original-1.mp4"
+ },
+ "timecode_result": {
+  "dramas": {
+   "孙女": {
+    "A": 4.67,
+    "B": 6.0,
+    "B_wins": 3,
+    "runs": 3
+   },
+   "Crazy Rich": {
+    "A": 5.17,
+    "B": 5.0,
+    "B_wins": 1,
+    "runs": 3
+   },
+   "月神": {
+    "A": 4.0,
+    "B": 5.0,
+    "B_wins": 3,
+    "runs": 3
+   }
+  },
+  "avg": {
+   "A": 4.61,
+   "B": 5.33
+  },
+  "verdict": "去掉秒数略好：9 轮里 7 轮胜，平均高 0.7 分（孙女 +1.3、月神 +1.0、Crazy Rich −0.2）。但几乎一样的分镜重出一次分数就能差 1.5 分，这只能算方向一致的小好处，不是大提升；节奏差的主因还是段时长注水和分镜内容，自动流程整套改下来比线上高 2–3 分。"
+ }
+}

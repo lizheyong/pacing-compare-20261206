@@ -118,18 +118,33 @@
     .holdout-intro { padding-top: clamp(24px,5vw,48px); }
     .clip.recommended { border-color: var(--accent); }
     .recommendation { margin-inline-start: .35rem; background: var(--accent); color: var(--card); vertical-align: middle; }
-    .round-two :is(.metrics,.segments) :is(th,td) { vertical-align: top; }
-    .round-two .metrics th:first-child { width: 11%; }
+    :is(.round-two,.round-three) :is(.metrics,.segments) :is(th,td) { vertical-align: top; }
+    :is(.round-two,.round-three) .metrics th:first-child { width: 11%; }
+    .round-three .metrics .overall { background: var(--wash); }
+    .round-three .metrics thead .overall { color: var(--accent); }
+    .toc { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: 1.25rem; font-size: .9rem; font-weight: 650; }
+    .section-intro { margin: -.5rem 0 1rem; max-width: 88ch; }
+    .version-table th,.version-table td { text-align: left; vertical-align: top; }
+    .subsection { margin-top: 1.75rem; }
+    .subsection .section-heading { margin-bottom: .75rem; }
+    .subsection .section-heading h3 { font-size: 1.15rem; }
+    .clip .caption span { display: block; }
+    .clip button.jump { margin: .5rem .1rem .1rem; padding: .3rem .75rem; font-size: .82rem; background: var(--card); color: var(--accent); }
+    .pair { max-width: 560px; }
+    .beats { list-style: none; padding-left: .15rem; }
+    .beats li + li { margin-top: .25rem; }
+    .verdict { margin-top: .75rem; max-width: 88ch; }
     .round-two .segments .actions { width: 17%; text-align: left; }
     @media (max-width: 1100px) {
-      .round-two .metrics { display: block; }
-      .round-two .metrics thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .round-two .metrics tbody { display: grid; gap: .45rem; }
-      .round-two .metrics tr { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
-      .round-two .metrics tbody th:first-child { width: auto; grid-column: 1/-1; color: var(--ink); }
-      .round-two .metrics th,.round-two .metrics td { border: 0; padding: .22rem; }
-      .round-two .metrics td { text-align: left; display: flex; justify-content: space-between; gap: .25rem; }
-      .round-two .metrics td::before { content: attr(data-label); color: var(--muted-foreground); }
+      :is(.round-two,.round-three) .metrics { display: block; }
+      :is(.round-two,.round-three) .metrics thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      :is(.round-two,.round-three) .metrics tbody { display: grid; gap: .45rem; }
+      :is(.round-two,.round-three) .metrics tr { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+      :is(.round-two,.round-three) .metrics tbody th:first-child { width: auto; grid-column: 1/-1; color: var(--ink); }
+      :is(.round-two,.round-three) .metrics :is(th,td) { border: 0; padding: .22rem; }
+      :is(.round-two,.round-three) .metrics td { text-align: left; display: flex; justify-content: space-between; gap: .25rem; }
+      :is(.round-two,.round-three) .metrics td::before { content: attr(data-label); color: var(--muted-foreground); }
+      .round-three .video-grid:not(.pair) { grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); }
     }
     @media (max-width: 760px) {
       .wrap,.video-grid { grid-template-columns: minmax(0,1fr); }
@@ -146,7 +161,9 @@
       .sec th,.sec td,.segments th,.segments td { padding-inline: .18rem; }
       .sec table,.segments { font-size: .74rem; }
       .segments thead th:nth-child(2) { width: 20%; }
-      .round-two .metrics tr { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      :is(.round-two,.round-three) .metrics tr { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .round-three .video-grid:not(.pair) { grid-template-columns: minmax(0,1fr); }
+      .pair { max-width: none; }
       .round-two .segments thead th:nth-child(2) { width: 15%; }
       .process-guide .guide-table tr > :first-child { width: 23%; }
     }
@@ -156,23 +173,48 @@
   <header><div class="container">
     <time id="date"></time>
     <h1>换壳剧分镜节奏对比实验</h1>
-    <ul class="summary">
-      <li>找到一套全自动流程：看原片 → 对齐 → 按戏切段 → 逐段分镜 → 拼提示词 → 审校返修，全部走接口，中间没有人工改动。</li>
-      <li>每一步都用 Gemini 效果最好。三部剧盲评 6.7–7.0 分，线上只有 3.3–5.0；9 轮盲评里 Gemini 7 轮第一、2 轮第二。</li>
-      <li>两部没参与调流程的新剧验证通过：新娘的回合 线上 4.0 → 6.3，Harga Sekilo Udang 4.0 → 6.0，6 轮全部是新流程赢。</li>
-      <li>空镜头切来切去的问题：时长只按内容算并设上限，整集时长回到原片附近（crazyrich 193 秒 → 93 秒，原片 101 秒）。</li>
-      <li>先演后说的问题：和台词同时发生的动作不另加时间，分镜要求同一镜里边做边说。盲评「边做边说」一项线上 4–5 分，新流程 6–7 分。</li>
-    </ul>
   </div></header>
   <nav aria-label="实验导航">
     <div class="container tabs" role="tablist" aria-label="实验轮次">
-      <button type="button" id="tab-round-two" role="tab" aria-controls="round-two" aria-selected="true">第二轮：自动流程（默认）</button>
+      <button type="button" id="tab-round-three" role="tab" aria-controls="round-three" aria-selected="true">第三轮：五部剧最终对比</button>
+      <button type="button" id="tab-round-two" role="tab" aria-controls="round-two" aria-selected="false" tabindex="-1">第二轮：自动流程</button>
       <button type="button" id="tab-holdout" role="tab" aria-controls="holdout" aria-selected="false" tabindex="-1">验证集：两部新剧</button>
       <button type="button" id="tab-round-one" role="tab" aria-controls="round-one" aria-selected="false" tabindex="-1">第一轮实验</button>
     </div>
   </nav>
   <main>
-    <div id="round-two" class="container round-two" role="tabpanel" aria-labelledby="tab-round-two" tabindex="0">
+    <div id="round-three" class="container round-three" role="tabpanel" aria-labelledby="tab-round-three" tabindex="0">
+      <section aria-labelledby="summary-three-title">
+        <h2 id="summary-three-title">第三轮结论</h2>
+        <ul class="summary">
+          <li>五部剧都用自动流程重做了第 1 集，每一版、每一部剧、每一轮盲评都比线上高，平均 6.1 分对线上 3.4 分。</li>
+          <li>几个版本之间（v1、v3、v4、v4 长段）的差别大多在出片随机波动以内：每公斤虾的价 v3、v4 分镜几乎一样，重出一次分数差了 1.5 分。</li>
+          <li><b>主要看 v4（照原片拍子）</b>，拿 v3 对照：情绪戏照原片逐拍演。v1 整集分最高主要因为最短，但新娘崩溃戏只演了原片一半的拍子。</li>
+          <li>单看新娘的崩溃戏，越照原片的拍子演分越高：v1 3.5 → v3 4.67 → v4 5.5 → v4 长段 6.5（3 轮排序一致）。</li>
+          <li>换模型：切段可以用 DeepSeek（只比全程 Gemini 低 0.4 分），分镜要用 Gemini（全程 DeepSeek 低 1.4 分）。</li>
+          <li>出片提示词去掉「第几镜几秒」（见下方「<a href="#r3-timecode">提示词写不写秒数</a>」）：<span id="summary-three-verdict"></span></li>
+        </ul>
+        <p class="toc" id="toc-three"></p>
+      </section>
+      <div id="round-three-content"><p class="note" role="status">正在加载视频对比数据…</p></div>
+      <footer>
+        <p class="note">整集盲评：Gemini 以原片为参照看完整集，版本打乱命名，每部剧 3 轮取平均，满分 10。分数只在同一组里比较。</p>
+        <p class="note">崩溃戏专项：把这场戏从各版本里剪出来单独评，3 轮。</p>
+        <p class="note">秒数、段数、镜头数、场内接缝来自分镜稿和成片；线上没有分镜稿的项显示「—」。</p>
+        <p class="note">这套流程还是实验脚本，没进线上。线上 12-06 只改了一处：换壳项目不再在每集结尾加钩子、挪行。</p>
+      </footer>
+    </div>
+    <div id="round-two" class="container round-two" role="tabpanel" aria-labelledby="tab-round-two" tabindex="0" hidden>
+      <section aria-labelledby="summary-two-title">
+        <h2 id="summary-two-title">第二轮结论</h2>
+        <ul class="summary">
+          <li>找到一套全自动流程：看原片 → 对齐 → 按戏切段 → 逐段分镜 → 拼提示词 → 审校返修，全部走接口，中间没有人工改动。</li>
+          <li>每一步都用 Gemini 效果最好。三部剧盲评 6.7–7.0 分，线上只有 3.3–5.0；9 轮盲评里 Gemini 7 轮第一、2 轮第二。</li>
+          <li>两部没参与调流程的新剧验证通过：新娘的回合 线上 4.0 → 6.3，Harga Sekilo Udang 4.0 → 6.0，6 轮全部是新流程赢。</li>
+          <li>空镜头切来切去的问题：时长只按内容算并设上限，整集时长回到原片附近（crazyrich 193 秒 → 93 秒，原片 101 秒）。</li>
+          <li>先演后说的问题：和台词同时发生的动作不另加时间，分镜要求同一镜里边做边说。盲评「边做边说」一项线上 4–5 分，新流程 6–7 分。</li>
+        </ul>
+      </section>
       <section class="process-guide" aria-labelledby="process-two-title">
         <h2 id="process-two-title">换壳剧分镜：线上流程 vs 自动新流程</h2>
         <p class="guide-intro">新流程全程走接口，中间没有人工改动。每一步都先让模型写，再由代码按规则检查，不合格就把问题交回模型重写。</p>
@@ -352,7 +394,7 @@
           const cell = element(i === 0 ? 'th' : 'td', display, column.className);
           if (i === 0) cell.scope = 'row';
           else cell.dataset.label = column.label;
-          if (value != null && (value === column.best || column.bestValues?.has(value))) {
+          if (value != null && !row.reference && (value === column.best || column.bestValues?.has(value))) {
             cell.replaceChildren(element('strong', display));
           }
           tr.append(cell);
@@ -414,17 +456,33 @@
       return node;
     }
 
-    function addPlayback(button, section, status) {
+    // Seek even before metadata has loaded: lazily loaded videos get their src on the first click.
+    function seekTo(video, time) {
+      if (video.readyState >= 1) {
+        video.currentTime = Math.min(time, video.duration);
+        return;
+      }
+      video.currentTime = time;
+      video.addEventListener('loadedmetadata', () => {
+        video.currentTime = Math.min(time, video.duration);
+      }, {once: true});
+    }
+
+    // starts (optional): Map of video → second its scene begins at. With it, every
+    // group play starts each video at its own scene start and keeps them aligned to it.
+    function addPlayback(button, section, status, starts) {
       const playLabel = '一起播放';
+      const offset = video => starts?.get(video) ?? 0;
       let generation = 0;
       let active = [];
       let syncTimer;
       const alignPlayers = () => {
         const [leader, ...followers] = active;
         if (!leader || leader.paused || leader.seeking || leader.readyState < 2) return;
+        const elapsed = leader.currentTime - offset(leader);
         for (const video of followers) {
           if (video.paused || video.seeking || video.readyState < 2) continue;
-          const time = Math.min(leader.currentTime, video.duration);
+          const time = Math.min(offset(video) + elapsed, video.duration);
           if (Math.abs(video.currentTime - time) > 0.35) video.currentTime = time;
         }
       };
@@ -451,7 +509,8 @@
         const results = await Promise.allSettled(active.map((video, index) => {
           loadVideo(video);
           video.muted = index !== 0;
-          video.currentTime = video.duration < time ? video.duration : time;
+          if (starts) seekTo(video, offset(video));
+          else video.currentTime = video.duration < time ? video.duration : time;
           return video.play();
         }));
         if (attempt !== generation) return;
@@ -473,6 +532,9 @@
           video.setAttribute('aria-label', video.getAttribute('aria-label') + '（视频加载失败）');
         });
       }
+      return () => {
+        if (active.length) stop();
+      };
     }
 
     byId('date').dateTime = data.date;
@@ -545,6 +607,7 @@
     function tabFromLocation() {
       const hash = location.hash.slice(1);
       if (hash === 'process' || /^drama-\d+$/.test(hash)) return byId('tab-round-one');
+      if (hash.startsWith('r3-')) return byId('tab-round-three');
       return tabs.find(tab => tab.getAttribute('aria-controls') === hash) ?? tabs[0];
     }
 
@@ -671,6 +734,288 @@
         addPlayback(button, section, status);
       }
     }
+
+    const MAIN_VERSION = 'auto-gemini-v4';
+    const MAIN_SCENE_VERSION = 'v4 照原片拍子';
+    const MAIN_MARK = '主看';
+    const formatScore = value => value.toLocaleString('zh-CN', {minimumFractionDigits: 1, maximumFractionDigits: 2});
+    const formatSeconds = value => value.toLocaleString('zh-CN', {maximumFractionDigits: 1});
+    const formatDiff = value => (value < 0 ? '−' : '+') + Math.abs(value).toFixed(2);
+    const higherIsBetter = value => -value;
+    const lowerIsBetter = value => value;
+    const closestTo = target => value => Math.round(Math.abs(value - target) * 1000);
+
+    // Fresh column objects per table: markBest writes bestValues onto them.
+    const judgeColumns = () => [
+      {key: 'overall', label: '总体', className: 'overall'},
+      {key: 'rhythm', label: '节奏'},
+      {key: 'continuity', label: '连贯'},
+      {key: 'performance', label: '表演'},
+    ].map(column => ({...column, format: formatScore, rank: higherIsBetter}));
+    const firstColumn = () => ({
+      key: 'first', label: '排第一／轮数', rank: higherIsBetter, format: (value, row) => value + ' / ' + row.n,
+    });
+
+    function markBest(columns, rows) {
+      for (const column of columns.filter(column => column.rank)) {
+        const values = rows.filter(row => !row.reference).map(row => row[column.key]).filter(Number.isFinite);
+        if (!values.length) continue;
+        const bestRank = Math.min(...values.map(column.rank));
+        column.bestValues = new Set(values.filter(value => column.rank(value) === bestRank));
+      }
+      return columns;
+    }
+
+    function clipGrid(items, className) {
+      const grid = element('div', null, className ? 'video-grid ' + className : 'video-grid');
+      grid.style.setProperty('--count', items.length);
+      const players = items.map(({name, url, caption, mark}) => {
+        const card = element('article', null, mark ? 'clip recommended' : 'clip');
+        const heading = element('h3', name);
+        if (mark) heading.append(element('span', mark, 'recommendation'));
+        const video = element('video');
+        video.setAttribute('aria-label', name);
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.dataset.src = url;
+        const text = element('p', null, 'caption');
+        text.append(...[caption].flat().map(line => element('span', line)));
+        card.append(heading, video, text);
+        grid.append(card);
+        observer.observe(video);
+        return {card, video};
+      });
+      return {grid, players};
+    }
+
+    function playHeading(text, id, level, eyebrow) {
+      const heading = element('div', null, 'section-heading');
+      const titleBlock = element('div');
+      const title = element(level, text);
+      title.id = id;
+      if (eyebrow) titleBlock.append(element('p', eyebrow, 'episode'));
+      titleBlock.append(title);
+      const button = element('button', '一起播放');
+      button.type = 'button';
+      heading.append(titleBlock, button);
+      const status = element('p', null, 'play-status');
+      status.setAttribute('role', 'status');
+      return {heading, button, status};
+    }
+
+    // Attached right away: addPlayback looks up the enclosing tab panel.
+    function topSection(container, id) {
+      const section = element('section');
+      section.id = id;
+      section.setAttribute('aria-labelledby', id + '-title');
+      container.append(section);
+      return section;
+    }
+
+    function versionSection(container, versions) {
+      const section = topSection(container, 'r3-versions');
+      const title = element('h2', '版本说明');
+      title.id = 'r3-versions-title';
+      const node = element('table', null, 'version-table');
+      node.setAttribute('aria-label', '五个版本怎么做的');
+      const head = node.createTHead().insertRow();
+      for (const label of ['版本', '怎么做的']) {
+        const cell = element('th', label);
+        cell.scope = 'col';
+        head.append(cell);
+      }
+      const body = node.createTBody();
+      for (const {id, name, how} of versions) {
+        const row = body.insertRow();
+        const nameCell = element('th', name);
+        nameCell.scope = 'row';
+        if (id === MAIN_VERSION) nameCell.append(element('span', MAIN_MARK, 'recommendation'));
+        row.append(nameCell, element('td', how));
+      }
+      const card = element('div', null, 'sec');
+      card.append(node);
+      section.append(title, card,
+        element('p', '有的剧放了原片第 2 集：换壳剧本第 1 集包含原剧第 2 集开头。', 'note'));
+    }
+
+    function dramaTable(drama) {
+      const rows = [
+        {name: '原片第 1 集', seconds: drama.original_seconds, reference: true},
+        ...drama.versions.map(({name, seconds, segments, shots, mid_scene_seams, judge}) => ({
+          name, seconds, segments, shots, mid_scene_seams, ...judge,
+        })),
+      ];
+      const columns = markBest([
+        {key: 'name', label: '版本'},
+        {key: 'seconds', label: '秒数', format: formatSeconds, rank: closestTo(drama.original_seconds)},
+        {key: 'segments', label: '段数'},
+        {key: 'shots', label: '镜头数'},
+        {key: 'mid_scene_seams', label: '场内接缝', rank: lowerIsBetter},
+        ...judgeColumns(),
+        firstColumn(),
+      ], rows);
+      return table(columns, rows, 'metrics', drama.title + '：指标与整集盲评');
+    }
+
+    function dramaSection(container, drama, index) {
+      const id = 'r3-drama-' + (index + 1);
+      const section = topSection(container, id);
+      const {heading, button, status} = playHeading(drama.title, id + '-title', 'h2', '第 1 集 · ' + drama.language);
+      const originals = drama.originals.map((original, i) => ({
+        name: '原片第 ' + (i + 1) + ' 集',
+        url: original.url,
+        caption: i === 0 ? formatSeconds(drama.original_seconds) + ' 秒' : '换壳第 1 集包含这一集开头',
+      }));
+      const versions = drama.versions.map(version => ({
+        name: version.name,
+        url: version.url,
+        caption: formatSeconds(version.seconds) + ' 秒',
+        mark: version.id === MAIN_VERSION ? MAIN_MARK : null,
+      }));
+      const {grid} = clipGrid([...originals, ...versions]);
+      const panel = element('div', null, 'panel');
+      panel.append(element('h3', '指标与整集盲评（满分 10）'), dramaTable(drama));
+      section.append(heading, element('p', '一起播放时同步到第一个视频的时间，声音默认只保留第一个。', 'play-note'),
+        status, grid, panel);
+      addPlayback(button, section, status);
+    }
+
+    function sceneSection(container, scene) {
+      const section = topSection(container, 'r3-scene');
+      const {heading, button, status} = playHeading('新娘的回合：崩溃戏专项', 'r3-scene-title', 'h2');
+      const items = [
+        {
+          name: '原片第 1 集',
+          url: scene.original_url,
+          start: 0,
+          caption: ['这场戏 ' + formatSeconds(scene.original_seconds) + ' 秒（第 0–' + formatSeconds(scene.original_seconds) + ' 秒）', '参照'],
+        },
+        ...scene.versions.map(version => ({
+          name: version.name,
+          url: version.url,
+          start: version.start,
+          caption: [
+            '这场戏 ' + formatSeconds(version.seconds) + ' 秒（第 ' + formatSeconds(version.start) + ' 秒起）',
+            '专项评分 ' + formatScore(version.overall),
+          ],
+          mark: version.name === MAIN_SCENE_VERSION ? MAIN_MARK : null,
+        })),
+      ];
+      const {grid, players} = clipGrid(items);
+      const starts = new Map(players.map(({video}, i) => [video, items[i].start]));
+      const beats = element('ul', null, 'beats');
+      beats.append(...scene.beats.map(beat => element('li', beat)));
+      const accordion = element('div', null, 'accordion');
+      accordion.append(details('原片这场戏的 ' + scene.beats.length + ' 个拍子', beats));
+      section.append(heading,
+        element('p', '同一场戏，原片演了 40 秒、18 个拍子。剧本只写了一行「崩溃摔倒」，v4 让分镜照原片逐拍演。', 'section-intro'),
+        element('p', '「一起播放」让每个视频都从这场戏开头起播；声音默认只保留第一个。', 'play-note'),
+        status, grid, accordion);
+      const stopGroup = addPlayback(button, section, status, starts);
+      for (const {card, video} of players) {
+        const jump = element('button', '跳到崩溃戏', 'jump');
+        jump.type = 'button';
+        jump.addEventListener('click', () => {
+          stopGroup();
+          loadVideo(video);
+          seekTo(video, starts.get(video));
+          video.muted = false;
+          video.play().catch(() => {});
+        });
+        card.append(jump);
+      }
+    }
+
+    function swapSection(container, dramas, onlineHow) {
+      const section = topSection(container, 'r3-swap');
+      const title = element('h2', '换模型');
+      title.id = 'r3-swap-title';
+      section.append(title, element('p', '同一套规则（v2），只换切段和分镜用的模型。', 'section-intro'));
+      for (const [index, drama] of dramas.entries()) {
+        const block = element('div', null, 'subsection');
+        const {heading, button, status} = playHeading(drama.title, 'r3-swap-' + (index + 1) + '-title', 'h3', '第 1 集 · ' + drama.language);
+        const {grid} = clipGrid(drama.swap.map(({name, url, how}) => ({name, url, caption: how ?? onlineHow})));
+        const rows = drama.swap.map(({name, judge}) => ({name, ...judge}));
+        const columns = markBest([{key: 'name', label: '配置'}, ...judgeColumns(), firstColumn()], rows);
+        const panel = element('div', null, 'panel');
+        panel.append(table(columns, rows, 'metrics', drama.title + '：换模型整集盲评'));
+        block.append(heading, status, grid, panel);
+        section.append(block);
+        addPlayback(button, block, status);
+      }
+      section.append(element('p', '三部剧整集盲评总体平均：全程 Gemini 6.56、DeepSeek 切段 + Gemini 分镜 6.14、全程 DeepSeek 5.20。', 'verdict'));
+    }
+
+    function timecodeSection(container, dramas, result) {
+      const section = topSection(container, 'r3-timecode');
+      const title = element('h2', '提示词写不写秒数');
+      title.id = 'r3-timecode-title';
+      section.append(title, element('p', '线上提示词每镜写「第3镜（1.8秒，近景）」。B 组把分镜原样保留、只删掉秒数重出，其余完全一样。自动流程各版本从一开始就不写秒数。', 'section-intro'));
+      const scoreKey = drama => ({crazyrich: 'Crazy Rich'})[drama.key] ?? drama.key;
+      const rows = [];
+      for (const [index, drama] of dramas.entries()) {
+        const scores = result.dramas[scoreKey(drama)];
+        const block = element('div', null, 'subsection');
+        const {heading, button, status} = playHeading(drama.title, 'r3-timecode-' + (index + 1) + '-title', 'h3', '第 1 集 · ' + drama.language);
+        const {grid} = clipGrid([
+          {name: 'A 线上成片', url: drama.timecode.A, caption: ['每镜写秒数', '盲评均分 ' + formatScore(scores.A)]},
+          {name: 'B 只删掉秒数', url: drama.timecode.B, caption: ['分镜原样，删掉秒数重出', '盲评均分 ' + formatScore(scores.B)]},
+        ], 'pair');
+        block.append(heading, status, grid);
+        section.append(block);
+        addPlayback(button, block, status);
+        rows.push({name: drama.title, A: scores.A, B: scores.B, diff: scores.B - scores.A, wins: scores.B_wins, runs: scores.runs});
+      }
+      const totalWins = rows.reduce((sum, row) => sum + row.wins, 0);
+      const totalRuns = rows.reduce((sum, row) => sum + row.runs, 0);
+      rows.push({name: '平均', A: result.avg.A, B: result.avg.B, diff: result.avg.B - result.avg.A, wins: totalWins, runs: totalRuns});
+      const columns = [
+        {key: 'name', label: '剧'},
+        {key: 'A', label: 'A 写秒数', format: formatScore},
+        {key: 'B', label: 'B 删掉秒数', format: formatScore},
+        {key: 'diff', label: '差值（B − A）', format: formatDiff},
+        {key: 'wins', label: 'B 胜／轮数', format: (value, row) => value + ' / ' + row.runs},
+      ];
+      const panel = element('div', null, 'panel');
+      panel.append(element('h3', '盲评均分（满分 10）'), table(columns, rows, 'metrics', '提示词写不写秒数：盲评均分'));
+      section.append(panel, element('p', result.verdict, 'verdict'));
+    }
+
+    function renderRoundThree(data3, container) {
+      const toc = byId('toc-three');
+      const links = [['r3-versions', '版本说明'], ...data3.dramas.map((drama, i) => ['r3-drama-' + (i + 1), drama.title]),
+        ['r3-scene', '崩溃戏专项'], ['r3-swap', '换模型'], ['r3-timecode', '提示词写不写秒数']];
+      toc.replaceChildren(...links.map(([id, label]) => {
+        const link = element('a', label);
+        link.href = '#' + id;
+        return link;
+      }));
+      byId('summary-three-verdict').textContent = data3.timecode_result.verdict;
+      const onlineHow = data3.dramas[0].versions.find(version => version.id === 'A').how;
+      container.replaceChildren();
+      versionSection(container, data3.dramas[0].versions);
+      data3.dramas.forEach((drama, index) => dramaSection(container, drama, index));
+      sceneSection(container, data3.scene);
+      swapSection(container, data3.dramas.filter(drama => drama.swap), onlineHow);
+      timecodeSection(container, data3.dramas.filter(drama => drama.timecode), data3.timecode_result);
+      // Direct links like #r3-scene point at sections that only exist after this render.
+      const target = location.hash.startsWith('#r3-') && byId(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+
+    const roundThreeContainer = byId('round-three-content');
+    fetch('data3.json')
+      .then(response => {
+        if (!response.ok) throw new Error('无法读取 data3.json');
+        return response.json();
+      })
+      .then(data3 => renderRoundThree(data3, roundThreeContainer))
+      .catch(() => {
+        const status = element('p', '视频对比数据加载失败。请刷新页面重试。', 'note');
+        status.setAttribute('role', 'status');
+        roundThreeContainer.replaceChildren(status);
+      });
 
     const roundTwoContainer = byId('auto-dramas');
     const holdoutContainer = byId('holdout-dramas');
