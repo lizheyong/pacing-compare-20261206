@@ -89,6 +89,47 @@
     .metrics strong { color: var(--accent); }
     footer { border-top: 1px solid var(--border); padding-block: 1.4rem 2rem; }
     footer p + p { margin-top: .5rem; }
+    nav .tabs { gap: .5rem; }
+    .tabs button { background: var(--card); color: var(--accent); }
+    .tabs button[aria-selected="true"] { background: var(--accent); color: var(--card); }
+    .guide-intro { margin-block: .65rem 1.25rem; color: var(--muted-foreground); }
+    .guide-columns { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
+    .guide-columns .col,.guide-fixes .col {
+      min-width: 0; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .guide-columns .old .step { background: var(--destructive-surface); }
+    .guide-columns .new .step { background: var(--wash); }
+    .guide-columns .new .step.code { background: var(--warning-surface); }
+    .process-guide .step small { display: block; font-size: inherit; }
+    .process-guide .step small b { display: inline; }
+    .guide-problem { color: var(--destructive); font-weight: 650; }
+    .guide-gain,.guide-best { color: var(--success); font-weight: 700; }
+    .guide-heading { margin-block: 1.75rem .65rem; font-size: 1.25rem; }
+    .guide-fixes h4 { margin: 0 0 .35rem; }
+    .guide-fixes p + p { margin-top: .45rem; }
+    .tag,.recommendation { display: inline-block; padding: .1rem .45rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+    .tag { background: var(--card); color: var(--accent); }
+    .tag.c { color: var(--warning); }
+    .guide-table { margin-top: 0; }
+    .guide-table th,.guide-table td { text-align: left; vertical-align: top; }
+    .guide-table tr > :last-child { width: 20%; }
+    .guide-table tr > :nth-child(5):last-child { width: 40%; }
+    .holdout-intro { padding-top: clamp(24px,5vw,48px); }
+    .clip.recommended { border-color: var(--accent); }
+    .recommendation { margin-inline-start: .35rem; background: var(--accent); color: var(--card); vertical-align: middle; }
+    .round-two :is(.metrics,.segments) :is(th,td) { vertical-align: top; }
+    .round-two .metrics th:first-child { width: 11%; }
+    .round-two .segments .actions { width: 17%; text-align: left; }
+    @media (max-width: 1100px) {
+      .round-two .metrics { display: block; }
+      .round-two .metrics thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .round-two .metrics tbody { display: grid; gap: .45rem; }
+      .round-two .metrics tr { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+      .round-two .metrics tbody th:first-child { width: auto; grid-column: 1/-1; color: var(--ink); }
+      .round-two .metrics th,.round-two .metrics td { border: 0; padding: .22rem; }
+      .round-two .metrics td { text-align: left; display: flex; justify-content: space-between; gap: .25rem; }
+      .round-two .metrics td::before { content: attr(data-label); color: var(--muted-foreground); }
+    }
     @media (max-width: 760px) {
       .wrap,.video-grid { grid-template-columns: minmax(0,1fr); }
       .clip video { max-height: 65vh; }
@@ -104,6 +145,9 @@
       .sec th,.sec td,.segments th,.segments td { padding-inline: .18rem; }
       .sec table,.segments { font-size: .74rem; }
       .segments thead th:nth-child(2) { width: 20%; }
+      .round-two .metrics tr { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .round-two .segments thead th:nth-child(2) { width: 15%; }
+      .process-guide .guide-table tr > :first-child { width: 23%; }
     }
   </style>
 </head>
@@ -111,10 +155,107 @@
   <header><div class="container">
     <time id="date"></time>
     <h1>换壳剧分镜节奏对比实验</h1>
-    <ul id="summary" class="summary"></ul>
+    <ul class="summary">
+      <li>找到一套全自动流程：看原片 → 对齐 → 按戏切段 → 逐段分镜 → 拼提示词 → 审校返修，全部走接口，中间没有人工改动。</li>
+      <li>每一步都用 Gemini 效果最好。三部剧盲评 6.7–7.0 分，线上只有 3.3–5.0；9 轮盲评里 Gemini 7 轮第一、2 轮第二。</li>
+      <li>两部没参与调流程的新剧验证通过：新娘的回合 线上 4.0 → 6.3，Harga Sekilo Udang 4.0 → 6.0，6 轮全部是新流程赢。</li>
+      <li>空镜头切来切去的问题：时长只按内容算并设上限，整集时长回到原片附近（crazyrich 193 秒 → 93 秒，原片 101 秒）。</li>
+      <li>先演后说的问题：和台词同时发生的动作不另加时间，分镜要求同一镜里边做边说。盲评「边做边说」一项线上 4–5 分，新流程 6–7 分。</li>
+    </ul>
   </div></header>
-  <nav aria-label="页面目录"><div class="container" id="nav"><a href="#process">流程对比</a></div></nav>
-  <main class="container">
+  <nav aria-label="实验导航">
+    <div class="container tabs" role="tablist" aria-label="实验轮次">
+      <button type="button" id="tab-round-two" role="tab" aria-controls="round-two" aria-selected="true">第二轮：自动流程</button>
+      <button type="button" id="tab-holdout" role="tab" aria-controls="holdout" aria-selected="false" tabindex="-1">验证集：两部新剧</button>
+      <button type="button" id="tab-round-one" role="tab" aria-controls="round-one" aria-selected="false" tabindex="-1">第一轮实验</button>
+    </div>
+  </nav>
+  <main>
+    <div id="round-two" class="container round-two" role="tabpanel" aria-labelledby="tab-round-two" tabindex="0">
+      <section class="process-guide" aria-labelledby="process-two-title">
+        <h2 id="process-two-title">换壳剧分镜：线上流程 vs 自动新流程</h2>
+        <p class="guide-intro">新流程全程走接口，中间没有人工改动。每一步都先让模型写，再由代码按规则检查，不合格就把问题交回模型重写。</p>
+
+        <div class="wrap guide-columns">
+         <div class="col old">
+          <h3>线上流程</h3>
+          <div class="step"><b>切片段</b><small>原片节拍的秒数<span class="guide-problem">按剧本行平分</span>，每段时长由此算出</small></div>
+          <div class="arrow">↓ 时长比内容多</div>
+          <div class="step"><b>分镜设计</b><small>每条剧本行变成一个镜头：<span class="guide-problem">动作行、台词行各自一镜</span></small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>视频提示词</b><small>按镜头顺序写：先画面、后声音</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>片段视频</b><small>时长多出来的部分只能用空镜、反应镜头填</small></div>
+          <ul>
+           <li class="guide-problem">空镜头切来切去：时长注水（crazyrich 签字那段线上 76 秒，内容只要 13–20 秒）</li>
+           <li class="guide-problem">先做完动作再开口：动作和台词被拆成前后两个镜头</li>
+           <li class="guide-problem">断断续续：段落接缝落在同一场戏中间，每段表演重新起头</li>
+          </ul>
+         </div>
+         <div class="col new">
+          <h3>自动新流程</h3>
+          <div class="step"><b>① 看原片 <span class="tag">Gemini 看视频</span></b><small>逐镜记录：景别、机位、谁在做什么、表情、台词；<b>台词和动作是不是同时发生</b>；这一镜的戏剧作用；整集怎么分节拍</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>② 对齐 <span class="tag">Gemini</span></b><small>剧本每一行按戏剧作用对到原片的镜头（不按秒数）。代码检查：每行都对上、镜头号存在</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>③ 按戏切段 <span class="tag">Gemini</span><span class="tag c">代码定时长</span></b><small>按戏的节拍切段，接缝尽量落在换场处。<b>时长 = 台词说完 + 每个单独动作 0.8 秒</b>，和台词同时做的动作不另加时间；最多比这个值多 3 秒或 40%，防止注水。一般不超过 15 秒，同一场戏最长可到 30 秒</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>④ 逐段分镜 <span class="tag">Gemini，各段并行</span></b><small>参考本段剧本、对应的原片镜头、上下两段要演什么。规则：<b>动作和台词放在同一镜，边做边说</b>；说话人必须在画面里；一条台词只放一镜；不写秒数。代码检查台词逐字一致</small></div>
+          <div class="arrow">↓</div>
+          <div class="step code"><b>⑤ 拼提示词 <span class="tag c">代码</span></b><small>挂资产图；场景和服装按当场名单选；手机、纸面上出现的人名不挂人物图；全景和光影只用本场的</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>⑥ 审校返修 <span class="tag">Gemini</span><span class="tag c">代码机械检查</span></b><small>检查 7 类问题：说话人不在画面、先演后说、空镜、跳轴和站位接不上、编造情节等。有问题的段交回重写，最多 2 轮</small></div>
+          <div class="arrow">↓</div>
+          <div class="step"><b>片段视频</b><small>Seedance 2.5 / 2.5 Flash，和线上同一个模型</small></div>
+         </div>
+        </div>
+
+        <h3 class="guide-heading">两个问题是怎么解决的</h3>
+        <div class="wrap guide-fixes">
+         <div class="col"><h4>空镜头切来切去好久</h4>
+          <p><b>根因</b>：线上把原片节拍的秒数平均分给每行剧本，时间比内容多，分镜只能用空镜填。</p>
+          <p><b>改法</b>：时长只按内容算（台词说完 + 单独动作），并设上限；分段按戏的节拍切，不按原片秒数切。</p>
+          <p><b>结果</b>：整集时长回到原片附近（crazyrich 线上 193 秒 → 93 秒，原片 101 秒；新娘 线上 110 秒 → 71 秒，原片 61 秒）。</p></div>
+         <div class="col"><h4>人先做完动作才开口</h4>
+          <p><b>根因</b>：动作行、台词行各成一镜，时长又是两者相加，模型就先演动作、再说台词。</p>
+          <p><b>改法</b>：切段时把和台词同时发生的动作单独标出来，不另加时间；分镜规则要求同一镜里边做边说，审校时再查一遍「先演后说」。</p>
+          <p><b>结果</b>：盲评「边做边说」一项，线上 4–5 分，新流程 6–7 分。</p></div>
+        </div>
+
+        <h3 class="guide-heading">每一步用哪个模型：三套全自动配置，同一套流程</h3>
+        <div class="sec guide-table"><table>
+        <tr><th>配置</th><th>孙女</th><th>crazyrich</th><th>月神</th><th>看到的问题</th></tr>
+        <tr><td><b>全程 Gemini 3.8 Flash</b>（被拦截时换官方 3.6 Flash）</td><td class="guide-best">7.0</td><td class="guide-best">6.7</td><td class="guide-best">6.7</td><td>9 轮盲评里 7 轮第一、2 轮第二；时长最接近原片；无对白镜头最少（39–40%）</td></tr>
+        <tr><td>全程 Claude Opus 5.5</td><td>5.2</td><td>6.0</td><td>6.3</td><td>段落偏长、镜头偏密（月神一段 20 秒塞了 19 个镜头）；无对白镜头 54–59%</td></tr>
+        <tr><td>全程 DeepSeek V4.1 Flash</td><td>6.2</td><td>5.7</td><td>4.0</td><td>月神切得太碎（22 段、20 处场内接缝）；审自己的稿子太松</td></tr>
+        <tr><td>线上现状 A</td><td>5.0</td><td>3.3</td><td>4.0</td><td>—</td></tr>
+        </table></div>
+        <p class="note">盲评总分（满分 10）：Gemini 以原片为参照看成片，5 个版本打乱命名，每部剧评 3 轮取平均。看原片这一步三套配置都用 Gemini。</p>
+
+        <h3 class="guide-heading">两部新剧验证（没参与调流程）</h3>
+        <div class="sec guide-table"><table>
+        <tr><th>剧</th><th>原片</th><th>线上 A</th><th>新流程</th><th>盲评 线上 → 新流程</th><th>场内接缝 线上 → 新流程</th></tr>
+        <tr><td>新娘的回合（英语）</td><td>61 秒</td><td>110 秒</td><td class="guide-best">71 秒</td><td>4.0 → <b class="guide-gain">6.3</b>（3 轮全胜）</td><td>6 → 2</td></tr>
+        <tr><td>Harga Sekilo Udang（印尼语）</td><td>89 秒</td><td>127 秒</td><td class="guide-best">100 秒</td><td>4.0 → <b class="guide-gain">6.0</b>（3 轮全胜）</td><td>11 → 6</td></tr>
+        </table></div>
+      </section>
+      <div id="auto-dramas"><p class="note" role="status">正在加载视频对比数据…</p></div>
+      <footer>
+        <p class="note">盲评：Gemini 以原片第 1 集为参照看完整集成片，各版本打乱命名，每部剧评 3 轮取平均，满分 10。不同轮次比较的版本不一样，分数只在同一轮里相互比较（所以 E 在第一轮 7.0、第二轮 5.0）。</p>
+        <p class="note">指标：时长、段数、场内接缝、最长镜头、无声秒由 ffmpeg 量出；无对白镜头占比来自分镜稿。</p>
+      </footer>
+    </div>
+    <div id="holdout" class="container round-two" role="tabpanel" aria-labelledby="tab-holdout" tabindex="0" hidden>
+      <p class="holdout-intro">这两部剧在流程定下来之后才拿来跑，没参与调整流程，用来确认流程能用在别的剧上。</p>
+      <div id="holdout-dramas"><p class="note" role="status">正在加载视频对比数据…</p></div>
+    </div>
+    <div id="round-one" role="tabpanel" aria-labelledby="tab-round-one" tabindex="0" hidden>
+      <section class="container" aria-labelledby="summary-one-title">
+        <h2 id="summary-one-title">第一轮结论</h2>
+        <ul id="summary-one" class="summary"></ul>
+      </section>
+      <nav aria-label="第一轮目录"><div class="container" id="nav"><a href="#process">流程对比</a></div></nav>
+      <div class="container">
     <section id="process" aria-labelledby="process-title">
       <div class="section-heading"><h2 id="process-title">流程对比</h2></div>
       <div class="wrap">
@@ -175,9 +316,11 @@
   <div class="note">盲评：Gemini 看原片作参照，A/D/E/F 打乱命名，两轮取平均，满分 10。</div>
 </div>
     </section>
-    <div id="dramas"></div>
+        <div id="dramas"></div>
+      </div>
+      <footer><div class="container" id="notes"></div></footer>
+    </div>
   </main>
-  <footer><div class="container" id="notes"></div></footer>
   <script id="page-data" type="application/json">{"title":"换壳剧分镜节奏对比实验","date":"2026-12-06","summary":["根因一：片段时长继承原片节拍秒数并平均分给每行剧本，时间远多于内容，分镜只能用空镜、反应镜头填满（crazyrich 剧本 055–061：线上 7 段 76 秒，重切后 13–20 秒）。","根因二：段与段之间是硬切、表演重新开始，线上很多接缝落在同一场戏中间（crazyrich 19 段里 14 处）。","去掉提示词里每镜秒数（B 组）几乎没变化，不是主因。","按戏的节拍重新分段（D/E/F）在线上被撑长、接缝多的剧上明显更好；E（重切＋看原片）三部剧最稳。","还没解决：人物先做完动作再开口。段时长仍按「动作＋台词」相加，提示词也没要求边做边说，下一轮（G 组）专门测。"],"judge_note":"盲评：Gemini 看原剧作参照，A/D/E/F 四个版本打乱命名、按观众感受打 1–10 分，两轮取平均。B、C 是第一轮实验，没参加盲评。","metric_note":"指标由 ffmpeg 量：场内接缝＝接缝落在同一场戏中间的次数；镜内切镜＝段内镜头切换数；画面停滞＝画面基本不动≥1 秒的总时长（整集重编码后量，偏高，仅供参考）。","dimension_names":{"rhythm":"节奏","continuity":"连贯","clarity":"看得懂","performance":"表演","overall":"总体"},"dramas":[{"key":"孙女","title":"自家医院不收的孙女","episode":"第 1 集","originals":[{"name":"原剧第 1 集","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/original-1.mp4","metrics":{"时长":77.8,"镜内切镜":31,"平均镜长":2.43,"最长镜头":5.4,"画面停滞秒":0}}],"groups":[{"id":"A","name":"A 线上现状","how":"线上现有成片。片段时长继承原片节拍秒数（平均分给每行剧本），DeepSeek 每段写分镜，提示词写每镜几秒。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/A.mp4","metrics":{"时长":109.9,"段数":13,"场内接缝":3,"镜内切镜":34,"平均镜长":2.24,"最长镜头":6.2,"画面停滞秒":0},"judge":{"rhythm":6.0,"continuity":5.0,"clarity":6.0,"performance":6.0,"overall":6.0,"problems":["0:16 婆婆手机突然碎屏变绿，画面穿帮。","0:40 切镜后妈妈消失，1:20 女主手中凭空多出空水瓶。","1:45 结尾对质停顿偏僵，女主表情略显夸张。","00:16婆婆手中手机突然碎屏，与女主手机混淆"]},"segments":null},{"id":"B","name":"B 去掉每镜秒数","how":"A 的分镜原样，只删掉每镜「X 秒」。用来验证「是不是写死秒数导致空镜停很久」。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/B.mp4","metrics":{"时长":109.9,"段数":13,"场内接缝":3,"镜内切镜":34,"平均镜长":2.24,"最长镜头":6.1,"画面停滞秒":1.1},"judge":null,"segments":null},{"id":"C","name":"C Claude 整集设计","how":"沿用 A 的分段和时长，Claude 读完整集重写每段镜头，不写秒数。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/C.mp4","metrics":{"时长":109.9,"段数":13,"场内接缝":3,"镜内切镜":21,"平均镜长":3.05,"最长镜头":7.5,"画面停滞秒":12.2},"judge":null,"segments":null},{"id":"D","name":"D 按戏重切","how":"不沿用线上分段：Claude 按戏的节拍重新分段，段时长＝台词说完＋每条动作 0.8 秒（≤15 秒），每段写几镜连续表演。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/D.mp4","metrics":{"时长":110.0,"段数":14,"场内接缝":3,"镜内切镜":18,"平均镜长":3.14,"最长镜头":7.8,"画面停滞秒":4.0},"judge":{"rhythm":4.5,"continuity":4.0,"clarity":5.0,"performance":5.0,"overall":4.5,"problems":["0:05-0:15 下楼与巷口驻足过长，开场节奏拖沓。","1:10 字幕重叠出错，1:18 手机界面出现中文穿帮。","1:23-1:25 大水桶与帆布包凭空闪现，连贯性差。","01:18手机屏幕出现中文月流水，与印尼语设定违和"]},"segments":[{"id":"S01","rows":"001–002","seconds":5,"shots":1,"intent":"用杂志合影立起完美门面,旁白同时压下不祥"},{"id":"S02","rows":"003–004","seconds":6,"shots":1,"intent":"把豪门宅邸拍成冷舞台,一切为婆婆让路,旁白点出「完美」假象"},{"id":"S03","rows":"005–006","seconds":6,"shots":1,"intent":"硬切到女主的真实世界,旁白越平越酸"},{"id":"S04","rows":"007–007","seconds":4,"shots":1,"intent":"埋下全剧的核:一亿打给丈夫,婆婆自认慷慨"},{"id":"S05","rows":"008–010","seconds":8,"shots":2,"intent":"五十万与第4场一亿形成钝痛反差,恐惧压在平静下"},{"id":"S06","rows":"011–015","seconds":7,"shots":2,"intent":"闪回交代五百千来处,羞辱和钱一起咽下,字幕点明独子身份"},{"id":"S07","rows":"016–022","seconds":7,"shots":4,"intent":"拍摄者图流量的随口残忍,女儿的天真越雀跃越扎人"},{"id":"S08","rows":"023–026","seconds":8,"shots":3,"intent":"手机把羞辱放大,热搜、评论、护士认人、合照被圈,最后一点体面没了"},{"id":"S09","rows":"027–030","seconds":7,"shots":3,"intent":"婆婆的世界在震,助理的手机补全动机、地址与时间"},{"id":"S10","rows":"031–036","seconds":8,"shots":4,"intent":"贵妇的体面撞上现实,邻居一句「三年」让她脸沉下去"},{"id":"S11","rows":"037–042","seconds":11,"shots":3,"intent":"正面相撞,婆婆推门看见瓶袋与零钱,质问拖累基金会,女主愣住"},{"id":"S12","rows":"043–048","seconds":11,"shots":3,"intent":"婆婆拍手机上桌,翻出月转一亿流水,女主茫然重复,婆婆冷冷盯住她"},{"id":"S13","rows":"049–052","seconds":8,"shots":2,"intent":"手机屏上36笔一亿流水一笔笔滑过,女主目光跟着数字走,扶桌坐下摇头"},{"id":"S14","rows":"053–058","seconds":13,"shots":3,"intent":"翻出二十亿那笔,婆婆收手机撑桌追问,两人同时读出钱去了别处,收在女主真实的困惑"}]},{"id":"E","name":"E 重切＋看原片","how":"D 的做法，再给 Claude 原剧逐镜的表演与镜头笔记（Gemini 看原片写的），学原剧怎么演、怎么剪。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/E.mp4","metrics":{"时长":109.0,"段数":15,"场内接缝":4,"镜内切镜":19,"平均镜长":2.87,"最长镜头":6.9,"画面停滞秒":7.8},"judge":{"rhythm":6.0,"continuity":6.0,"clarity":7.0,"performance":6.5,"overall":7.0,"problems":["0:55 下车镜头人物站位与关门动作衔接略怪。","1:36 手机显示转账数字与台词金额不符。","整体缺乏强情绪配乐，中后段对质节奏略平。","00:55下车镜头人物衔接略显突兀"]},"segments":[{"id":"S01","rows":"001–002","seconds":4,"shots":1,"intent":"用杂志合影建起豪门体面,旁白落下时笑容压成一扇正在关上的门,立住完美门面与不祥并存。"},{"id":"S02","rows":"003–004","seconds":6,"shots":1,"intent":"把豪门宅邸拍成冷舞台:婆婆下楼不回头、一切为她让路,画外音说别人以为我过得好,但她身侧那块空位直指儿媳缺席。"},{"id":"S03","rows":"005–006","seconds":5,"shots":1,"intent":"硬切到女主的真实世界:一手抱睡着的孩子、一手拎水桶侧身让摩托,旁白越平越酸地说这才是我家、房租他直接付。"},{"id":"S04","rows":"007–007","seconds":4,"shots":1,"intent":"回切婆婆冷静转出一亿给丈夫、备注给家人,动作笃定,她自认尽责慷慨,收款人只让观众看见、不点破。"},{"id":"S05","rows":"008–010","seconds":7,"shots":2,"intent":"女主只有五百千,一摞摞分煤气米奶粉,手机上是丈夫只给五十万的消息、手里攥着五张对折钞票,旁白说够撑一周前提是没人病,恐惧压在平静底下。"},{"id":"S06","rows":"011–015","seconds":7,"shots":2,"intent":"闪回交代五百千的来处:丈夫西装笔挺递出五张对折钞票、皱眉替母亲道歉说她只要男孙,女主接过、手指一顿,把羞辱和钱一起咽下,字幕点明他是独子。"},{"id":"S07","rows":"016–022","seconds":8,"shots":4,"intent":"女儿的天真对上母亲的辛劳:巷中垃圾点拣瓶子,拍摄者举手机拍、兴奋念叨院长夫人捡垃圾,女儿喊「Mama ini banyak」越雀跃越扎人,观众感到圈套正在合拢。"},{"id":"S08","rows":"023–026","seconds":6,"shots":3,"intent":"手机把羞辱放大:热搜、护士认出粉色外套、晚宴合照被红圈圈出脸,女主在黑暗里读完,把外套给睡着的孩子盖好,按灭屏幕,不是崩溃、是静默的凉。"},{"id":"S09","rows":"027–030","seconds":7,"shots":3,"intent":"婆婆的世界在震:三部座机同时响、助理递手机报媒体打了三次,手机屏上短视频定位Gang Kebon Jeruk清楚可见,婆婆盯着儿媳的脸、指节收紧,压出一句明天我自己去。"},{"id":"S10","rows":"031–036","seconds":8,"shots":4,"intent":"Alphard进不去的窄巷,婆婆高跟鞋陷泥也不弯腰去拔、踩实了继续走,邻居说已经三年后她脸沉下去,观众跟着心一沉。"},{"id":"S11","rows":"037–040","seconds":9,"shots":2,"intent":"正面相撞第一波:婆婆推门看见瓶袋与没数完的钞票,举手机质问女主算计她、拖累基金会名声,字幕打出婆婆是基金会理事长。"},{"id":"S12","rows":"041–042","seconds":4,"shots":1,"intent":"女主手里瓶子慢慢放下、扶着桌沿站起,茫然问妈您在说什么,声音发虚,茫然是真茫然。"},{"id":"S13","rows":"043–048","seconds":11,"shots":3,"intent":"婆婆把手机拍在桌上、震得钞票跳,一句一句压下来质问每月转一亿、你还带孙女翻垃圾桶,女主站着没动、只把瓶子放下,茫然重复「一亿?」,婆婆盯住她、冷冷说别装傻。"},{"id":"S14","rows":"049–054","seconds":13,"shots":3,"intent":"翻出铁证三连击:手机流水页往上滑、三十六笔一亿备注给家人,女主目光跟着数字往上走、扶着桌沿慢慢坐下摇头说从没见过,手指又翻出那笔二十亿给孙女,一笔一笔报。"},{"id":"S15","rows":"055–058","seconds":9,"shots":2,"intent":"转折在双人镜:婆婆把手机收回胸前、撑在桌面上盯着她问「如果不是你用的,是谁?」,女主坐在椅子上两只手绞在膝头,婆婆从那份真实的困惑里眉心慢慢松开、把手机放下,收在女主的「什么钱,Bu?」——真不知情,既是自证也是悬念的开口。"}]},{"id":"F","name":"F 长段＋看原片","how":"E 的做法，但每段可到 25 秒、同一场戏尽量少切段。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/F.mp4","metrics":{"时长":111.9,"段数":13,"场内接缝":2,"镜内切镜":22,"平均镜长":2.95,"最长镜头":8.3,"画面停滞秒":7.5},"judge":{"rhythm":4.5,"continuity":4.5,"clarity":5.5,"performance":5.5,"overall":4.5,"problems":["0:04-0:10 豪宅楼梯全景耗时偏长，开篇显慢。","1:23 对质时女主突然多出大水桶和包，随后又消失。","1:44-1:51 结尾双人干坐沉默过久，节奏泄气。","00:04-00:09及01:44-01:51停顿过长，节奏拖沓"]},"segments":[{"id":"S01","rows":"001–002","seconds":4,"shots":1,"intent":"用杂志照片立起完美豪门门面，同时在旁白与画面里埋下不祥"},{"id":"S02","rows":"003–004","seconds":6,"shots":1,"intent":"用 婆婆 下楼列队出行的排场顶住 女主 画外音，把冷宅与缺席者一起交出来"},{"id":"S03","rows":"005–006","seconds":6,"shots":1,"intent":"硬切到 女主 的真实世界，让观众看到她抱孩子拎水桶的日常"},{"id":"S04","rows":"007–007","seconds":4,"shots":1,"intent":"回切 婆婆 冷静转出一亿给 丈夫，埋下全剧的核"},{"id":"S05","rows":"008–010","seconds":8,"shots":2,"intent":"女主 只有五百千，分煤气米奶粉，与第 4 段的一亿形成钝痛反差"},{"id":"S06","rows":"011–015","seconds":7,"shots":2,"intent":"闪回交代五百千的来处，丈夫 西装笔挺递钱、皱眉替母亲道歉，女主 接过、手指一顿"},{"id":"S07","rows":"016–022","seconds":8,"shots":4,"intent":"女主 在垃圾点拣瓶、女儿 拖着袋子喊「banyak」，拍摄者 举手机拍她、兴奋配文发出去"},{"id":"S08","rows":"023–026","seconds":7,"shots":3,"intent":"手机把羞辱放大：热搜、护士认人、晚宴合照被红圈圈出，女主 在黑暗里读完后按灭屏幕"},{"id":"S09","rows":"027–030","seconds":7,"shots":3,"intent":"婆婆 的世界在震：三部座机齐响，助理 递手机报媒体打了三次，她看着视频里 女主 的脸、指节收紧"},{"id":"S10","rows":"031–036","seconds":8,"shots":4,"intent":"婆婆 高跟鞋陷泥也不弯腰、踩实了继续走，邻居 一句「已经三年」让她脸沉下去"},{"id":"S11","rows":"037–042","seconds":11,"shots":3,"intent":"婆婆 推门看见瓶袋与没数完的钞票、举手机质问 女主 算计她，女主 慢慢站起来、茫然反问"},{"id":"S12","rows":"043–048","seconds":10,"shots":4,"intent":"婆婆 把手机拍在桌上、一句一句压下来质问每月一亿，女主 放下瓶子、茫然重复「Seratus juta?」"},{"id":"S13","rows":"049–058","seconds":25,"shots":5,"intent":"婆婆 翻出三十六笔一亿与那笔二十亿，女主 摇头说从没见过；婆婆 盯着她、眉心慢慢松开，两人同时意识到钱去了别处"}]}]},{"key":"crazyrich","title":"Crazy Rich Palsu","episode":"第 1 集","originals":[{"name":"原剧第 1 集","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/original-1.mp4","metrics":{"时长":100.8,"镜内切镜":37,"平均镜长":2.65,"最长镜头":9.4,"画面停滞秒":0}},{"name":"原剧第 2 集","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/original-2.mp4","metrics":{"时长":111.6,"镜内切镜":41,"平均镜长":2.66,"最长镜头":5.2,"画面停滞秒":0}}],"groups":[{"id":"A","name":"A 线上现状","how":"线上现有成片。片段时长继承原片节拍秒数（平均分给每行剧本），DeepSeek 每段写分镜，提示词写每镜几秒。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/A.mp4","metrics":{"时长":193.4,"段数":19,"场内接缝":14,"镜内切镜":68,"平均镜长":2.12,"最长镜头":6.1,"画面停滞秒":7.8},"judge":{"rhythm":3.0,"continuity":4.0,"clarity":5.0,"performance":4.5,"overall":4.0,"problems":["01:54-02:07 签字后长时间静默对视，严重拖沓","02:08-03:02 出门被围拍拉长近一分钟，废镜头过多","00:43与00:47 出现乱码弹幕及中印混杂文字，出戏","01:55-03:00 签字后被围拍段落严重拖沓，空镜和干站对视过多"]},"segments":null},{"id":"B","name":"B 去掉每镜秒数","how":"A 的分镜原样，只删掉每镜「X 秒」。用来验证「是不是写死秒数导致空镜停很久」。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/B.mp4","metrics":{"时长":193.4,"段数":19,"场内接缝":14,"镜内切镜":68,"平均镜长":2.12,"最长镜头":6.1,"画面停滞秒":5.4},"judge":null,"segments":null},{"id":"C","name":"C Claude 整集设计","how":"沿用 A 的分段和时长，Claude 读完整集重写每段镜头，不写秒数。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/C.mp4","metrics":{"时长":193.4,"段数":19,"场内接缝":14,"镜内切镜":31,"平均镜长":3.58,"最长镜头":14.1,"画面停滞秒":21.6},"judge":null,"segments":null},{"id":"D","name":"D 按戏重切","how":"不沿用线上分段：Claude 按戏的节拍重新分段，段时长＝台词说完＋每条动作 0.8 秒（≤15 秒），每段写几镜连续表演。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/D.mp4","metrics":{"时长":117.9,"段数":12,"场内接缝":7,"镜内切镜":25,"平均镜长":2.95,"最长镜头":7.6,"画面停滞秒":7.5},"judge":{"rhythm":6.5,"continuity":6.0,"clarity":7.0,"performance":6.0,"overall":6.5,"problems":["00:52 女配递纸动作与笑声画外音不匹配","01:13 烟雾转场切空镜生硬，拖慢节奏","01:18 男主斜挎包肩带突然出现，前后不连贯","01:13 重生转场使用生硬白烟特效，略显出戏"]},"segments":[{"id":"S01","rows":"001–004","seconds":8,"shots":2,"intent":"观众看到 男主 在签字现场被催促，盯着 12 亿数字的瞬间失控、眩晕，触发闪回"},{"id":"S02","rows":"005–011","seconds":10,"shots":3,"intent":"闪回开场，观众看到 男主 坐在直播镜头前，带头起哄者 开始逐条抖出租来的证据"},{"id":"S03","rows":"012–018","seconds":11,"shots":4,"intent":"男主 一句不接、只能抠桌沿，带头起哄者 揭穿他十年装富是为了取乐，弹幕和围观者开始笑"},{"id":"S04","rows":"019–023","seconds":9,"shots":3,"intent":"男主 唯一一次反问「十年你从没带过我」，被 带头起哄者 一句「你是租的」拍回去，拳头抵桌"},{"id":"S05","rows":"024–029","seconds":10,"shots":4,"intent":"大屏放出母亲炸糕摊视频和 12 亿征地补偿记录，观众看到 男主 所有体面的来源被当众揭穿"},{"id":"S06","rows":"030–034","seconds":10,"shots":5,"intent":"女配 补旧账，大屏再放 旧友 旧视频，围观者 和 另一位围观者 跟风补刀，围观者的笑声层层叠加"},{"id":"S07","rows":"035–039","seconds":7,"shots":3,"intent":"纸甩脸、逼问后 男主 身体崩溃滑到地上，无人起身，只剩弹幕和冷判「这才是真的你」"},{"id":"S08","rows":"040–046","seconds":12,"shots":3,"intent":"男主 剧烈喘息惊醒，内心确认刚在商场被直播、十年装富一次曝光，VIP 厅白影散去、吊扇和墙面回来，确认回到现实"},{"id":"S09","rows":"047–052","seconds":15,"shots":4,"intent":"男主 环视确认空间、看发抖的手、闭眼压住余悸，内心确认「回到签字日」，视线扫清单心算净额、确认底牌在自己手里"},{"id":"S10","rows":"053–056","seconds":11,"shots":3,"intent":"手慢慢握拳、决意「这次不解释、要真正拥有」，签字按印，经办人 收文件点头——行动落定"},{"id":"S11","rows":"057–061","seconds":8,"shots":2,"intent":"推门出来，邻居围上来要分钱、举手机拍，男主 不抬头只点头穿过，内心「十四天后我买、不租」——冷静对比外界嘈杂"},{"id":"S12","rows":"062–064","seconds":6,"shots":3,"intent":"母亲炸糕摊旁，男主 蹲着，手机震动，到账通知 117 亿亮起，母亲头也不抬问「什么钱」——悬念吊住"}]},{"id":"E","name":"E 重切＋看原片","how":"D 的做法，再给 Claude 原剧逐镜的表演与镜头笔记（Gemini 看原片写的），学原剧怎么演、怎么剪。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/E.mp4","metrics":{"时长":122.8,"段数":12,"场内接缝":7,"镜内切镜":26,"平均镜长":3.07,"最长镜头":9.0,"画面停滞秒":7.3},"judge":{"rhythm":6.5,"continuity":6.5,"clarity":6.5,"performance":6.5,"overall":6.5,"problems":["00:54 女配重复举起与反派相同的截图纸，略显生硬","01:07 晕倒镜头地面出现多余白色叉号，略出戏","01:23 签字前双人静默全景稍有停顿","00:55-00:58 配角嘲讽镜头背景突变为纯灰，与主场景脱节"]},"segments":[{"id":"S01","rows":"001–004","seconds":7,"shots":3,"intent":"观众看到 男主 在签字桌前被 经办人 催促、听到十四天期限、盯着 12 亿数字的瞬间被记忆抽走"},{"id":"S02","rows":"005–011","seconds":11,"shots":3,"intent":"闪回开场，观众看到 VIP 厅直播现场、带头起哄者 像报菜名一样抖出租车、租房、假表证据，快速建立「被当众拆穿」的修罗场"},{"id":"S03","rows":"012–018","seconds":10,"shots":4,"intent":"观众看到 男主 一句不接、抠桌沿隐忍，带头起哄者 翻出十年收集的证据冷笑宣判「不是朋友是笑料」"},{"id":"S04","rows":"019–023","seconds":9,"shots":3,"intent":"观众看到 男主 唯一一次反问「十年你从没带过我」、被 带头起哄者 一句「你是租的」拍回去，拳头抵桌"},{"id":"S05","rows":"024–029","seconds":11,"shots":4,"intent":"观众看到大屏放出母亲炸 gorengan 的视频、12 亿征地记录，把 男主 所有体面归零"},{"id":"S06","rows":"030–034","seconds":11,"shots":5,"intent":"观众看到 女配 补旧账、旧友 旧视频放出，围观者、另一位围观者 跟风群嘲"},{"id":"S07","rows":"035–039","seconds":10,"shots":3,"intent":"观众看到纸甩脸、带头起哄者 逼问、男主 抽搐身体下沉、无人起身、只剩俯拍躺在地上的他和冷判「这才是真的你」"},{"id":"S08","rows":"040–046","seconds":13,"shots":3,"intent":"观众看到 男主 从噩梦里猛地抽身、剧烈喘息睁眼、确认自己在签字厅、经办人 还在等他签"},{"id":"S09","rows":"047–052","seconds":15,"shots":4,"intent":"观众看到 男主 环视确认回到现实、看发抖的手、闭眼压住余悸、视线扫过清单心算净额、确认底牌在自己手里"},{"id":"S10","rows":"053–056","seconds":11,"shots":3,"intent":"观众看到 男主 握拳、决意「这次不解释、我要真的拥有」、签字、按印泥，一锤定音"},{"id":"S11","rows":"057–061","seconds":9,"shots":2,"intent":"观众看到 男主 推门出来、院坝里十几部手机怼上来七嘴八舌要钱、他不抬头只点头穿过人群、内心倒计时「十四天后我自己买」"},{"id":"S12","rows":"062–064","seconds":5,"shots":3,"intent":"观众看到母亲家的院子、男主 蹲在推车旁、手机震动到账通知、母亲头也不抬问「什么钱」，悬念留给下一集"}]},{"id":"F","name":"F 长段＋看原片","how":"E 的做法，但每段可到 25 秒、同一场戏尽量少切段。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/F.mp4","metrics":{"时长":116.9,"段数":12,"场内接缝":7,"镜内切镜":21,"平均镜长":3.34,"最长镜头":9.5,"画面停滞秒":9.7},"judge":{"rhythm":6.0,"continuity":4.5,"clarity":6.0,"performance":5.5,"overall":5.0,"problems":["01:15 人物从坐姿跳切站立再切回坐姿，衔接断裂","01:11 重生后硬切空镜，情绪被打断","00:49 电视画面与女配台词不符，观感割裂","01:15-01:24 主角站立张望后突然坐回桌前，动作机位跳切"]},"segments":[{"id":"S01","rows":"001–005","seconds":7,"shots":2,"intent":"催促签字、看到数字触发眩晕，直接坠入闪回"},{"id":"S02","rows":"006–016","seconds":15,"shots":4,"intent":"带头起哄者 像报菜名一样抖证据，男主 抠桌沿压住不接话"},{"id":"S03","rows":"017–023","seconds":12,"shots":5,"intent":"女配、围观者 笑，男主 挪椅、抬头质问、带头起哄者 反击、拳头发白"},{"id":"S04","rows":"024–029","seconds":11,"shots":3,"intent":"大屏放母亲炸 gorengan和 12 亿记录，把他所有体面归零"},{"id":"S05","rows":"030–034","seconds":10,"shots":5,"intent":"女配 补旧账，旧友 旧视频，围观者群嘲接力"},{"id":"S06","rows":"035–039","seconds":9,"shots":3,"intent":"纸甩脸、逼问后他抽搐滑到地上，无人起身"},{"id":"S07","rows":"040–046","seconds":11,"shots":3,"intent":"剧烈喘息惊醒，内心确认刚在直播，白影散去吊扇回来"},{"id":"S08","rows":"047–050","seconds":8,"shots":3,"intent":"环视确认回到签字厅、看发抖的手、闭眼压住余悸、认知落地"},{"id":"S09","rows":"051–054","seconds":14,"shots":2,"intent":"视线扫过数字、心算净额、确认底牌在手、握拳决意"},{"id":"S10","rows":"055–056","seconds":5,"shots":2,"intent":"签字、按印泥，经办人 收文件点头"},{"id":"S11","rows":"057–061","seconds":8,"shots":2,"intent":"推门出来十几部手机怼上来，他不抬头穿过人群，内心倒计时十四天"},{"id":"S12","rows":"062–064","seconds":6,"shots":3,"intent":"母亲炸糕、手机震动到账通知、母亲头也不抬问什么钱"}]}]},{"key":"月神","title":"月神归来：族群不认你","episode":"第 1 集","originals":[{"name":"原剧第 1 集","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/original-1.mp4","metrics":{"时长":119.7,"镜内切镜":44,"平均镜长":2.66,"最长镜头":7.1,"画面停滞秒":0}},{"name":"原剧第 2 集","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/original-2.mp4","metrics":{"时长":152.1,"镜内切镜":44,"平均镜长":3.38,"最长镜头":12.7,"画面停滞秒":0}}],"groups":[{"id":"A","name":"A 线上现状","how":"线上现有成片。片段时长继承原片节拍秒数（平均分给每行剧本），DeepSeek 每段写分镜，提示词写每镜几秒。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/A.mp4","metrics":{"时长":174.7,"段数":17,"场内接缝":15,"镜内切镜":37,"平均镜长":3.07,"最长镜头":8.9,"画面停滞秒":3.8},"judge":{"rhythm":4.5,"continuity":3.5,"clarity":5.0,"performance":5.0,"overall":4.0,"problems":["01:30-01:48 递单据与管家核对顺序错乱重复，衔接割裂","02:28-02:30 掀桌布时出现数字水印且长桌凭空消失","00:44-01:05 多处停顿干站，节奏拖沓","01:28-01:48 递交并核验预订凭单的桥段重复播放，逻辑混乱"]},"segments":null},{"id":"B","name":"B 去掉每镜秒数","how":"A 的分镜原样，只删掉每镜「X 秒」。用来验证「是不是写死秒数导致空镜停很久」。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/B.mp4","metrics":{"时长":175.1,"段数":17,"场内接缝":15,"镜内切镜":41,"平均镜长":2.87,"最长镜头":8.5,"画面停滞秒":2.6},"judge":null,"segments":null},{"id":"C","name":"C Claude 整集设计","how":"沿用 A 的分段和时长，Claude 读完整集重写每段镜头，不写秒数。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/C.mp4","metrics":{"时长":175.1,"段数":17,"场内接缝":15,"镜内切镜":62,"平均镜长":2.16,"最长镜头":7.0,"画面停滞秒":10.4},"judge":null,"segments":null},{"id":"D","name":"D 按戏重切","how":"不沿用线上分段：Claude 按戏的节拍重新分段，段时长＝台词说完＋每条动作 0.8 秒（≤15 秒），每段写几镜连续表演。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/D.mp4","metrics":{"时长":164.0,"段数":14,"场内接缝":12,"镜内切镜":39,"平均镜长":2.93,"最长镜头":9.0,"画面停滞秒":11.5},"judge":{"rhythm":6.5,"continuity":6.0,"clarity":6.5,"performance":6.5,"overall":6.5,"problems":["01:46 预订单据离奇贴在管家胸口，穿帮明显","02:37-02:41 撒钱时钞票贴在女主脸上，观感出戏","01:12-01:30 红衣女坐站位置多次跳切","00:30-00:33 女配推门背影显蓝色礼服，切近景后变为红裙"]},"segments":[{"id":"S01","rows":"001–010","seconds":13,"shots":5,"intent":"建立长厅宴席的喜庆氛围和十二使徒杯的百万保额，祝酒人敲杯祝酒开场"},{"id":"S02","rows":"011–014","seconds":9,"shots":2,"intent":"宾客赞叹全额奖学金、女主站起致谢"},{"id":"S03","rows":"015–018","seconds":8,"shots":2,"intent":"女主说出族规和harvest moon，宾客举杯"},{"id":"S04","rows":"019–029","seconds":11,"shots":5,"intent":"红衣女闯入长厅逼走宾客、笑声停住、她大笑指人、族人别开脸"},{"id":"S05","rows":"030–038","seconds":16,"shots":7,"intent":"女主手指攥紧、从主位绕出站到桌端、红衣女拿衣着和钱开刀、女主说已付款、红衣女转身"},{"id":"S06","rows":"039–044","seconds":10,"shots":4,"intent":"祝酒人想动被女主摇头按回去、女主说已付款、红衣女叫管家来清场"},{"id":"S07","rows":"045–052","seconds":11,"shots":4,"intent":"管家鞠躬听命要清场"},{"id":"S08","rows":"053–058","seconds":10,"shots":5,"intent":"女主拿出预订页递给管家、他读纸、喉结动敷衍假笑垮掉"},{"id":"S09","rows":"059–066","seconds":12,"shots":3,"intent":"管家凑到红衣女耳边低语、她挑眉笑不动、女主让他念出来、管家当众确认"},{"id":"S10","rows":"067–073","seconds":8,"shots":3,"intent":"红衣女夺纸冷笑、甩回管家胸前说她爸拥有俱乐部、把希望按灭"},{"id":"S11","rows":"074–079","seconds":13,"shots":3,"intent":"女主沉默不回话、垂在身侧的手攥紧、内心独白算地皮账、抬眼盯着不动"},{"id":"S12","rows":"080–087","seconds":16,"shots":4,"intent":"红衣女笑了往前逼施压、劝阻者劝走被甩开、女主背对红衣女让宾客坐下吃、当众不给面子"},{"id":"S13","rows":"088–094","seconds":11,"shots":4,"intent":"红衣女咬牙拉桌布、十二使徒杯从木匣甩出砸碎满地、女主护住宾客后低头看碎晶、平静说出百万保额"},{"id":"S14","rows":"095–102","seconds":15,"shots":6,"intent":"女主跨过碎晶要道歉、红衣女嘲笑甩钱到她脸上让她捡、女主闭眼承受后抬手触脸再瞪回去"}]},{"id":"E","name":"E 重切＋看原片","how":"D 的做法，再给 Claude 原剧逐镜的表演与镜头笔记（Gemini 看原片写的），学原剧怎么演、怎么剪。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/E.mp4","metrics":{"时长":170.0,"段数":15,"场内接缝":13,"镜内切镜":54,"平均镜长":2.39,"最长镜头":7.1,"画面停滞秒":22.2},"judge":{"rhythm":5.5,"continuity":4.0,"clarity":5.0,"performance":6.0,"overall":5.0,"problems":["01:35-01:54 管家服装突变成宾客绿外套，身份混淆","00:50-01:21 红衣女在坐姿与站姿间频繁瞬移","02:47 无扇巴掌动作却出现女主捂脸反应","00:50-01:21 女配在站立与落座间反复跳切，空间位置不连贯"]},"segments":[{"id":"S01","rows":"001–008","seconds":11,"shots":6,"intent":"温馨开场铺垫喜庆氛围，建立百万古董杯道具，祝酒人敲杯祝酒"},{"id":"S02","rows":"009–011","seconds":7,"shots":2,"intent":"宾客赞女主全奖，把温馨气氛推到顶点"},{"id":"S03","rows":"012–018","seconds":11,"shots":4,"intent":"女主谦逊致谢，说到clan rule和harvest moon时笑意收一点，宾客点头举杯"},{"id":"S04","rows":"019–029","seconds":11,"shots":6,"intent":"红衣女撞门闯入赶人，宾客笑声停住，女主从主位站出来对峙"},{"id":"S05","rows":"030–033","seconds":10,"shots":6,"intent":"红衣女大笑抬手指骂族人低头别脸，女主手指收紧忍火抬下巴开口反击"},{"id":"S06","rows":"034–035","seconds":9,"shots":1,"intent":"红衣女笑出声学她口气骂穿着"},{"id":"S07","rows":"036–040","seconds":10,"shots":4,"intent":"女主直视，红衣女转身，祝酒人想站被女主按回去"},{"id":"S08","rows":"041–050","seconds":11,"shots":6,"intent":"女主报预订单已付清，红衣女叫管家进来，管家鞠躬听命"},{"id":"S09","rows":"051–055","seconds":11,"shots":5,"intent":"红衣女命令赶人，管家听命转身，女主拿预订单递给管家看"},{"id":"S10","rows":"056–065","seconds":12,"shots":6,"intent":"女主递纸给管家要求当众读，管家看纸变脸凑红衣女耳边低语，红衣女侧头听挑眉"},{"id":"S11","rows":"066–073","seconds":11,"shots":5,"intent":"管家当众证实已付清，红衣女夺纸甩回宣称「我爸是董事长」强压，管家认命"},{"id":"S12","rows":"074–080","seconds":14,"shots":6,"intent":"女主沉默攥拳心里算地皮账，红衣女逼前半步指门外，女主抬眼不动"},{"id":"S13","rows":"081–087","seconds":15,"shots":4,"intent":"劝阻者扣手腕劝走被女主甩开，女主背对红衣女转向宾客招呼坐下吃，当众打脸"},{"id":"S14","rows":"088–094","seconds":11,"shots":5,"intent":"红衣女咬牙逼到桌边抓住桌布猛拉，酒瓶餐盘高脚杯翻倒，木匣翻出十二使徒杯砸碎满地，女主张臂护宾客低头看碎晶轻声报百万保额"},{"id":"S15","rows":"095–102","seconds":15,"shots":6,"intent":"女主跨过碎晶要求红衣女道歉，红衣女反问后从包掏一捆钱甩到女主脸上散开落地，逼她捡起来，女主闭眼承受后抬手触脸颊再瞪回去"}]},{"id":"F","name":"F 长段＋看原片","how":"E 的做法，但每段可到 25 秒、同一场戏尽量少切段。","video":"https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/F.mp4","metrics":{"时长":159.7,"段数":12,"场内接缝":10,"镜内切镜":48,"平均镜长":2.54,"最长镜头":9.9,"画面停滞秒":12.2},"judge":{"rhythm":7.0,"continuity":5.5,"clarity":6.5,"performance":6.0,"overall":6.5,"problems":["02:15 掀桌布全景中宾客全部凭空消失","02:36 结尾女主脸颊突现红印，与前文矛盾","01:35 单据变成空白纸片，02:31 取钱道具异常","01:35-01:38 夺过的凭单变白纸，切全景后误由女主做出举手动作"]},"segments":[{"id":"S01","rows":"001–011","seconds":17,"shots":7,"intent":"开场建立长厅宴席的温馨氛围、交代女主成年与大学录取的喜事"},{"id":"S02","rows":"012–018","seconds":11,"shots":4,"intent":"女主致谢并交代族规、收尾暖场"},{"id":"S03","rows":"019–029","seconds":13,"shots":7,"intent":"红衣女闯入长厅当众宣布所有人是租客并下逐客令"},{"id":"S04","rows":"030–038","seconds":17,"shots":7,"intent":"女主与红衣女第一轮交锋，用预订事实对抗、红衣女冷笑退后"},{"id":"S05","rows":"039–044","seconds":10,"shots":4,"intent":"祝酒人想站出被女主按住、红衣女叫管家进来"},{"id":"S06","rows":"045–052","seconds":10,"shots":4,"intent":"管家进来鞠躬、红衣女下清场令"},{"id":"S07","rows":"053–066","seconds":17,"shots":8,"intent":"女主拿出预订凭证递给管家、他看清后凑耳向红衣女汇报、当众证实预订真实有效"},{"id":"S08","rows":"067–073","seconds":8,"shots":3,"intent":"红衣女夺纸冷笑、用父亲拥有俱乐部的身份强行翻盘并再次命令清场"},{"id":"S09","rows":"074–080","seconds":13,"shots":6,"intent":"女主沉默思考土地归属、内心认定红衣女无权清场、红衣女逼她离开"},{"id":"S10","rows":"081–087","seconds":15,"shots":3,"intent":"劝阻者劝女主离开被拒、她背对红衣女招呼宾客继续用餐完成无声羞辱"},{"id":"S11","rows":"088–094","seconds":13,"shots":5,"intent":"红衣女失控掀翻长桌、十二使徒杯砸碎满地，女主护住宾客后报出百万保额完成反杀"},{"id":"S12","rows":"095–102","seconds":15,"shots":6,"intent":"女主跨过碎晶要求道歉，红衣女用钞票砸她脸并让她捡起来，冲突升到羞辱顶点"}]}]}]}</script>
   <script>
     const data = JSON.parse(document.querySelector('#page-data').textContent);
@@ -204,10 +347,13 @@
         const tr = body.insertRow();
         columns.forEach((column, i) => {
           const value = row[column.key];
-          const cell = element(i === 0 ? 'th' : 'td', value ?? '—', column.className);
+          const display = value == null || value === '' ? '—' : column.format ? column.format(value, row) : value;
+          const cell = element(i === 0 ? 'th' : 'td', display, column.className);
           if (i === 0) cell.scope = 'row';
           else cell.dataset.label = column.label;
-          if (value != null && value === column.best) cell.replaceChildren(element('strong', value));
+          if (value != null && (value === column.best || column.bestValues?.has(value))) {
+            cell.replaceChildren(element('strong', display));
+          }
           tr.append(cell);
         });
       }
@@ -244,15 +390,17 @@
     function videos(versions) {
       const grid = element('div', null, 'video-grid');
       grid.style.setProperty('--count', versions.length);
-      for (const {name, video: url, how} of versions) {
-        const card = element('article', null, 'clip');
+      for (const {name, video: url, how, recommended} of versions) {
+        const card = element('article', null, recommended ? 'clip recommended' : 'clip');
+        const heading = element('h3', name);
+        if (recommended) heading.append(element('span', '推荐', 'recommendation'));
         const video = element('video');
         video.setAttribute('aria-label', name);
         video.controls = true;
         video.playsInline = true;
         video.preload = 'metadata';
         video.dataset.src = url;
-        card.append(element('h3', name), video, element('p', how || '原剧成片，供对照。'));
+        card.append(heading, video, element('p', how || '原剧成片，供对照。'));
         grid.append(card);
         observer.observe(video);
       }
@@ -292,6 +440,7 @@
           return;
         }
         active = [...section.querySelectorAll('video')].filter(video => video.getClientRects().length);
+        if (!active.length) return;
         const attempt = ++generation;
         const first = active[0];
         const time = first.ended ? 0 : first.currentTime;
@@ -310,7 +459,12 @@
         }
         if (active.every(video => video.paused || video.ended)) stop();
       });
-      for (const video of section.querySelectorAll('video')) {
+      const players = [...section.querySelectorAll('video')];
+      section.closest('[role="tabpanel"]').addEventListener('panelhidden', () => {
+        if (active.length) stop();
+        players.forEach(video => video.pause());
+      });
+      for (const video of players) {
         video.addEventListener('ended', () => {
           if (active.length && active.every(player => player.paused || player.ended)) stop();
         });
@@ -322,7 +476,7 @@
 
     byId('date').dateTime = data.date;
     byId('date').textContent = data.date;
-    byId('summary').append(...data.summary.map(line => element('li', line)));
+    byId('summary-one').append(...data.summary.map(line => element('li', line)));
     for (const [index, drama] of data.dramas.entries()) {
       const id = 'drama-' + (index + 1);
       const link = element('a', drama.title);
@@ -372,6 +526,169 @@
       addPlayback(button, section, status);
     }
     byId('notes').append(element('p', data.judge_note, 'note'), element('p', data.metric_note, 'note'));
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => byId(tab.getAttribute('aria-controls')));
+
+    function selectTab(nextTab) {
+      tabs.forEach((tab, index) => {
+        const selected = tab === nextTab;
+        const panel = panels[index];
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (!selected && !panel.hidden) panel.dispatchEvent(new Event('panelhidden'));
+        panel.hidden = !selected;
+      });
+    }
+
+    function tabFromLocation() {
+      const hash = location.hash.slice(1);
+      if (hash === 'process' || /^drama-\d+$/.test(hash)) return byId('tab-round-one');
+      return tabs.find(tab => tab.getAttribute('aria-controls') === hash) ?? tabs[0];
+    }
+
+    function openTab(tab) {
+      selectTab(tab);
+      history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => openTab(tab));
+      tab.addEventListener('keydown', event => {
+        const targets = {
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        const nextTab = tabs[targets[event.key]];
+        if (!nextTab) return;
+        event.preventDefault();
+        openTab(nextTab);
+        nextTab.focus();
+      });
+    }
+    selectTab(tabFromLocation());
+    // The original direct links point into a panel that was hidden during parsing.
+    if (location.hash === '#process' || /^#drama-\d+$/.test(location.hash)) {
+      byId(location.hash.slice(1))?.scrollIntoView();
+    }
+    window.addEventListener('hashchange', () => selectTab(tabFromLocation()));
+
+    const roundTwoMetricColumns = [
+      {key: '时长', label: '时长（秒）'},
+      {key: '段数', label: '段数'},
+      {key: '场内接缝', label: '场内接缝'},
+      {key: '最长镜头', label: '最长镜头（秒）'},
+      {key: '无声秒', label: '无声（秒）'},
+      {key: '无对白镜头占比', label: '无对白镜头占比', format: value => Math.round(value * 100) + '%'},
+      {key: '模型调用', label: '模型调用'},
+      {key: '流程用时秒', label: '流程用时（秒）'},
+    ];
+    const roundTwoScoreColumns = [
+      {key: 'overall', label: '总体'},
+      {key: 'rhythm', label: '节奏'},
+      {key: 'continuity', label: '连贯'},
+      {key: 'clarity', label: '看得懂'},
+      {key: 'performance', label: '表演'},
+      {key: 'speech_sync', label: '边做边说'},
+    ].map(column => ({
+      ...column,
+      format: value => value.toLocaleString('zh-CN', {minimumFractionDigits: 1, maximumFractionDigits: 2}),
+    }));
+    const roundTwoSegmentColumns = [
+      {key: 'segment', label: '段号'},
+      {key: 'rows', label: '剧本行'},
+      {key: 'seconds', label: '秒数'},
+      {key: 'shots', label: '镜头数'},
+      {key: 'intent', label: '这段演什么', className: 'intent'},
+      {key: 'overlap_actions', label: '边说边做的动作行', className: 'actions', format: rows => rows.join('、') || '—'},
+    ];
+
+    function roundTwoMetrics(originals, versions) {
+      const columns = [
+        {key: 'name', label: '版本'},
+        ...roundTwoMetricColumns.map(column => ({...column, lowerIsBetter: true})),
+        ...roundTwoScoreColumns,
+        {key: 'first', label: '排名第一／总轮数', format: (value, row) => value + ' / ' + row.runs},
+      ];
+      const rows = [...originals, ...versions].map(({name, recommended, metrics, judge}) => ({
+        name: recommended ? name + '（推荐）' : name, ...metrics, ...judge,
+      }));
+      const referenceDuration = originals[0].metrics['时长'];
+      for (const column of columns.slice(1)) {
+        const values = rows.slice(originals.length).map(row => row[column.key]).filter(Number.isFinite);
+        const rank = value => {
+          if (column.key === '时长') return Math.round(Math.abs(value - referenceDuration) * 1000);
+          return column.lowerIsBetter ? value : -value;
+        };
+        const bestRank = Math.min(...values.map(rank));
+        column.bestValues = new Set(values.filter(value => rank(value) === bestRank));
+      }
+      return table(columns, rows, 'metrics', '成片指标与盲评分');
+    }
+
+    function renderRoundTwo(dramas, container) {
+      container.replaceChildren();
+      for (const [index, drama] of dramas.entries()) {
+        const originals = drama.originals.map((original, i) => ({
+          ...original, name: '原片第 ' + (i + 1) + ' 集',
+        }));
+        const versions = drama.versions.map(version => ({
+          ...version,
+          name: {A: 'A 线上', E: 'E 上一轮最好'}[version.id] ?? version.name.replace('（推荐）', ''),
+          recommended: version.id === 'auto-gemini',
+        }));
+        const section = element('section');
+        const title = element('h2', drama.title);
+        title.id = container.id + '-' + (index + 1) + '-title';
+        section.setAttribute('aria-labelledby', title.id);
+        const heading = element('div', null, 'section-heading');
+        const titleBlock = element('div');
+        titleBlock.append(element('p', '第 1 集 · ' + drama.language, 'episode'), title);
+        const button = element('button', '一起播放');
+        button.type = 'button';
+        heading.append(titleBlock, button);
+        const status = element('p', null, 'play-status');
+        status.setAttribute('role', 'status');
+        const grid = videos([...originals, ...versions].map(version => ({...version, video: version.url})));
+        const panel = element('div', null, 'panel');
+        panel.append(element('h3', '指标与盲评'), roundTwoMetrics(originals, versions));
+        const accordion = element('div', null, 'accordion');
+        const problems = versions.map(({name, judge}) => {
+          const list = element('ul');
+          list.append(...judge.problems.map(problem => element('li', problem)));
+          return details(name, list);
+        });
+        accordion.append(details('盲评问题', ...problems));
+        for (const {name, segments} of versions.filter(version => version.segments.length)) {
+          accordion.append(details(name + '逐段表', table(roundTwoSegmentColumns, segments, 'segments', name + '逐段表')));
+        }
+        section.append(heading, element('p', '一起播放时同步到第一个视频的时间，声音默认只保留第一个。', 'play-note'),
+          status, grid, panel, accordion);
+        container.append(section);
+        addPlayback(button, section, status);
+      }
+    }
+
+    const roundTwoContainer = byId('auto-dramas');
+    const holdoutContainer = byId('holdout-dramas');
+    fetch('data2.json')
+      .then(response => {
+        if (!response.ok) throw new Error('无法读取 data2.json');
+        return response.json();
+      })
+      .then(({main, holdout}) => {
+        renderRoundTwo(main, roundTwoContainer);
+        renderRoundTwo(holdout, holdoutContainer);
+      })
+      .catch(() => {
+        for (const container of [roundTwoContainer, holdoutContainer]) {
+          const status = element('p', '视频对比数据加载失败。请刷新页面重试。', 'note');
+          status.setAttribute('role', 'status');
+          container.replaceChildren(status);
+        }
+      });
   </script>
 </body>
 </html>

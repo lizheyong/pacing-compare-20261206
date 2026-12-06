@@ -1,0 +1,1991 @@
+{
+  "main": [
+    {
+      "key": "孙女",
+      "title": "自家医院不收的孙女",
+      "language": "印尼语",
+      "originals": [
+        {
+          "name": "original-1",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/original-1.mp4",
+          "metrics": {
+            "时长": 77.8,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 5.4,
+            "无声秒": 0
+          }
+        }
+      ],
+      "versions": [
+        {
+          "id": "A",
+          "name": "线上现状",
+          "how": "现在线上的成片",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/A.mp4",
+          "metrics": {
+            "时长": 109.9,
+            "段数": 13,
+            "场内接缝": 3,
+            "最长镜头": 6.2,
+            "无声秒": 7.3
+          },
+          "judge": {
+            "overall": 5,
+            "rhythm": 4.67,
+            "continuity": 4.67,
+            "clarity": 5.67,
+            "performance": 5.33,
+            "speech_sync": 5,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:15-00:16 婆婆转账时手机屏幕突然碎裂，道具穿帮",
+              "01:07-01:27 进门后眼镜状态与女主手中道具反复变化，衔接不连贯",
+              "01:24 女主开口时画面停在婆婆脸上，且多处停顿后再说话，节奏偏拖",
+              "00:16 婆婆手机突现碎屏穿帮",
+              "01:27-01:31 转账记录误呈聊天列表",
+              "整体偏长，部分段落节奏偏慢",
+              "00:16婆婆手机屏幕突现碎裂，00:52助理递上的手机白屏，连贯性差",
+              "01:24女主反问时画面停在婆婆脸上，说话人不在镜",
+              "01:44结尾放手机后停顿过长，整体节奏偏拖沓"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "E",
+          "name": "上一轮最好（E）",
+          "how": "上一轮手工搭的流程：按戏重切 + 看原片笔记，Claude 设计分镜，人工逐段审改",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/E.mp4",
+          "metrics": {
+            "时长": 109.0,
+            "段数": 15,
+            "场内接缝": 4,
+            "最长镜头": 6.9,
+            "无声秒": 9.2
+          },
+          "judge": {
+            "overall": 5,
+            "rhythm": 4.67,
+            "continuity": 5,
+            "clarity": 5.67,
+            "performance": 5,
+            "speech_sync": 5,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:04-00:09 与 01:43-01:48 镜头停留过长、人物干等，拖慢节奏",
+              "01:06-01:11 婆婆爆发质问全程极远景，情绪张力不足",
+              "01:36 手机显示金额为2亿，与台词中的20亿不符",
+              "01:06-01:11 对峙全景偏长，节奏拖沓",
+              "01:36-01:39 屏幕金额与台词不符",
+              "01:43-01:48 结尾停顿久且台词被截断",
+              "01:06婆婆在远景站着大喊，冲突压迫感不足",
+              "01:36屏幕显示金额与台词20亿不符",
+              "01:43结尾放手机后静默过久，收尾拖沓"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "auto-claude",
+          "name": "自动流程 · Claude",
+          "how": "同一套自动流程，除看原片外每一步都用 Claude Opus 5.5",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-claude.mp4",
+          "metrics": {
+            "时长": 96.9,
+            "段数": 12,
+            "场内接缝": 1,
+            "最长镜头": 4.9,
+            "无声秒": 4.7,
+            "无对白镜头占比": 0.54,
+            "模型调用": 34,
+            "流程用时秒": 314
+          },
+          "judge": {
+            "overall": 5.17,
+            "rhythm": 5.67,
+            "continuity": 4.67,
+            "clarity": 5.33,
+            "performance": 5.67,
+            "speech_sync": 5,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:27-00:29 厨房背景突现戴口罩人物，00:34 偷拍误成聊天界面",
+              "01:02 质问偷拍时手机却亮出转账记录，因果逻辑错位",
+              "01:20-01:28 账单严重乱码，结尾 01:33-01:36 频繁切特写略显拖沓",
+              "00:27-00:29 背景突现口罩人影出戏",
+              "00:34-00:35 博主切入私信界面逻辑突兀",
+              "00:56-00:58 问路反应镜头衔接生硬",
+              "00:03圆形黑边转场生硬，00:27递钱背景突现戴口罩路人",
+              "00:56摊主答话时说话人不在画面内",
+              "01:19转账明细界面文字乱码较多"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–002",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "杂志照片里的完美笑容，压成一扇正在关上的门",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "003–004",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "豪门冷舞台：婆婆下楼，所有人让路，儿媳缺席",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S03",
+              "rows": "005–006",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "硬切到真实世界：抱孩子拎水桶，侧身让摩托",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S04",
+              "rows": "007–007",
+              "seconds": 4,
+              "shots": 3,
+              "intent": "婆婆转出一亿给儿子，备注给家人",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S05",
+              "rows": "008–010",
+              "seconds": 7,
+              "shots": 2,
+              "intent": "只有五十万：手机里丈夫的道歉，手里攥着对折钞票，一摞摞分煤气米奶粉",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S06",
+              "rows": "011–016",
+              "seconds": 7,
+              "shots": 2,
+              "intent": "闪回交代五百千的来处：丈夫递钱，眉头皱着替母亲道歉",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S07",
+              "rows": "017–022",
+              "seconds": 7,
+              "shots": 4,
+              "intent": "垃圾点拣瓶子，被拍上传，孩子天真喊好多",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S08",
+              "rows": "023–026",
+              "seconds": 6,
+              "shots": 4,
+              "intent": "卧室黑暗里读完热搜评论，把粉外套盖到睡着的孩子胸口，按灭屏幕",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S09",
+              "rows": "027–030",
+              "seconds": 8,
+              "shots": 4,
+              "intent": "理事长办公室电话齐响，秘书递手机，婆婆盯着短视频里儿媳的脸，决定明天自己去",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S10",
+              "rows": "031–036",
+              "seconds": 7,
+              "shots": 6,
+              "intent": "豪车停巷口，高跟鞋陷泥，邻居一句已经三年，婆婆脸沉下去",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S11",
+              "rows": "037–046",
+              "seconds": 20,
+              "shots": 9,
+              "intent": "婆婆推门看见瓶袋与钞票，举手机质问拖累基金会，拍手机到桌上，点明每月一亿",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S12",
+              "rows": "047–058",
+              "seconds": 18,
+              "shots": 9,
+              "intent": "婆婆盯住儿媳翻出转账记录，三十六笔一亿加两亿给孙女，儿媳茫然否认，婆婆眉心松开——两人同时意识到钱去了别处",
+              "overlap_actions": []
+            }
+          ]
+        },
+        {
+          "id": "auto-gemini",
+          "name": "自动流程 · Gemini（推荐）",
+          "how": "同一套自动流程，每一步都用 Gemini 3.8 Flash；被渠道拦截时换官方 Gemini 3.6 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-gemini.mp4",
+          "metrics": {
+            "时长": 80.9,
+            "段数": 12,
+            "场内接缝": 1,
+            "最长镜头": 4.9,
+            "无声秒": 0,
+            "无对白镜头占比": 0.4,
+            "模型调用": 36,
+            "流程用时秒": 453
+          },
+          "judge": {
+            "overall": 7,
+            "rhythm": 7,
+            "continuity": 6,
+            "clarity": 7,
+            "performance": 6,
+            "speech_sync": 7,
+            "first": 3,
+            "runs": 3,
+            "problems": [
+              "00:53-00:57 婆婆推门质问停留在远景，切到女主时站位衔接略生硬",
+              "01:02-01:07 正反打之间婆婆的眼镜突然消失",
+              "01:14-01:16 台词提20亿但手机仍显示1亿界面",
+              "00:54-00:56 对峙开场全景偏远",
+              "01:14-01:16 屏幕金额未随台词切换",
+              "01:19-01:20 结尾台词略被截断",
+              "01:14台词提到20亿但手机画面仍停在1亿页面，信息未更新",
+              "01:20结尾台词未说完即切黑，收尾略仓促"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–002",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "通过慈善晚宴杂志合影的体面笑脸与轻声独白，建立女主嫁入豪门的完美表象与暗藏寒意。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "003–004",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "以婆婆下楼出行的冷峻排场顶住旁白，呈现外人眼中威严显赫的豪门生活。",
+              "overlap_actions": [
+                "003"
+              ]
+            },
+            {
+              "segment": "S03",
+              "rows": "005–006",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "硬切至狭暗巷子，让观众直击女主抱女拎水侧身让车的真实窘境，撕开豪门假象。",
+              "overlap_actions": [
+                "005"
+              ]
+            },
+            {
+              "segment": "S04",
+              "rows": "007–007",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "展示婆婆在车内笃定向丈夫转出一亿家用，埋下资金去向的核心悬念。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S05",
+              "rows": "008–011",
+              "seconds": 5,
+              "shots": 2,
+              "intent": "对比丈夫发来的五十万致歉消息与女主紧巴巴分钱的画面，砸出家用落差并切入闪回。",
+              "overlap_actions": [
+                "009"
+              ]
+            },
+            {
+              "segment": "S06",
+              "rows": "012–016",
+              "seconds": 5,
+              "shots": 2,
+              "intent": "在闪回中揭晓五十万现钞的来处与丈夫甩锅母亲重男轻女的说辞，点明其独子身份并回到现在。",
+              "overlap_actions": [
+                "012",
+                "015"
+              ]
+            },
+            {
+              "segment": "S07",
+              "rows": "017–022",
+              "seconds": 6,
+              "shots": 4,
+              "intent": "呈现女主母女在垃圾点拾荒被偷拍者偷拍发网，在女儿天真的呼喊中引爆舆论危机。",
+              "overlap_actions": [
+                "018",
+                "021"
+              ]
+            },
+            {
+              "segment": "S08",
+              "rows": "023–026",
+              "seconds": 6,
+              "shots": 3,
+              "intent": "通过热搜词条、护士认人与红圈晚宴照层层放大羞辱，落在女主静默熄屏的冰凉克制上。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S09",
+              "rows": "027–030",
+              "seconds": 6,
+              "shots": 3,
+              "intent": "呈现舆论危机震动理事长办公室，婆婆看到拾荒视频与定位后压怒决定次日亲自上门。",
+              "overlap_actions": [
+                "027"
+              ]
+            },
+            {
+              "segment": "S10",
+              "rows": "031–036",
+              "seconds": 7,
+              "shots": 5,
+              "intent": "展现婆婆踩泥走进贫民窄巷并从邻人口中得知儿媳已住三年的震惊与震怒。",
+              "overlap_actions": [
+                "033"
+              ]
+            },
+            {
+              "segment": "S11",
+              "rows": "037–046",
+              "seconds": 15,
+              "shots": 4,
+              "intent": "呈现婆婆闯门撞见瓶袋与钞票、拍桌质问每月一亿家用的去向，与女主真实的茫然正面相撞。",
+              "overlap_actions": [
+                "038",
+                "040",
+                "041",
+                "045"
+              ]
+            },
+            {
+              "segment": "S12",
+              "rows": "047–058",
+              "seconds": 14,
+              "shots": 6,
+              "intent": "婆婆亮出三十六笔一亿与二十亿转账铁证逼问，却从女主发抖的否认与茫然反问中察觉蹊跷、眉心松动。",
+              "overlap_actions": [
+                "047",
+                "049",
+                "051",
+                "053",
+                "055"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "auto-deepseek",
+          "name": "自动流程 · DeepSeek",
+          "how": "同一套自动流程，除看原片外每一步都用 DeepSeek V4.1 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/sunnv/auto-deepseek.mp4",
+          "metrics": {
+            "时长": 101.0,
+            "段数": 14,
+            "场内接缝": 3,
+            "最长镜头": 9.0,
+            "无声秒": 2.7,
+            "无对白镜头占比": 0.56,
+            "模型调用": 37,
+            "流程用时秒": 403
+          },
+          "judge": {
+            "overall": 6.17,
+            "rhythm": 6,
+            "continuity": 6,
+            "clarity": 6.33,
+            "performance": 6.33,
+            "speech_sync": 6,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "01:12-01:14 女主起身前后肩上突然多出帆布包，连贯性不足",
+              "01:25-01:34 手机账单文字乱码且金额位数出错",
+              "00:04-00:09 与 01:12-01:14 存在动作停住再开口的情况",
+              "00:45 手机画面文字乱码",
+              "01:03-01:05 进门衔接略跳跃",
+              "01:39-01:40 结尾台词略被截断",
+              "01:12切全景后女主缓慢起身，与前段激烈质问衔接略显断层",
+              "01:32手机转账金额出现多零乱码",
+              "01:40结尾台词未说完即截断"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–002",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "用慈善晚宴合影和女主的旁白立起豪门媳妇的体面门面，同时透出不祥。",
+              "overlap_actions": [
+                "001"
+              ]
+            },
+            {
+              "segment": "S02",
+              "rows": "003–004",
+              "seconds": 6,
+              "shots": 3,
+              "intent": "婆婆列队出行、全家为她让路，冷宅排场压住女主画外音，并留出儿媳缺席的空位。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S03",
+              "rows": "005–006",
+              "seconds": 6,
+              "shots": 2,
+              "intent": "硬切进巷子，女主抱孩子拎水桶熟练撑住日子，用平静旁白拉开豪门与贫困的反差。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S04",
+              "rows": "007–007",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "婆婆在车里转出一亿给丈夫，备注家常，动作笃定，埋下钱的去向。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S05",
+              "rows": "008–011",
+              "seconds": 7,
+              "shots": 3,
+              "intent": "女主对着丈夫只给五十万的消息分钱盘算，把恐惧压在平静底下，并转入闪回。",
+              "overlap_actions": [
+                "009"
+              ]
+            },
+            {
+              "segment": "S06",
+              "rows": "012–016",
+              "seconds": 7,
+              "shots": 5,
+              "intent": "闪回医院茶水间，丈夫递来五百千并替母亲说出只要男孙，交代这笔钱的屈辱来路。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S07",
+              "rows": "017–022",
+              "seconds": 7,
+              "shots": 4,
+              "intent": "女主在垃圾点拣瓶，女儿天真帮忙，偷拍者举手机拍摄并发出羞辱性内容，圈套开始合拢。",
+              "overlap_actions": [
+                "018"
+              ]
+            },
+            {
+              "segment": "S08",
+              "rows": "023–026",
+              "seconds": 6,
+              "shots": 4,
+              "intent": "夜里手机把公开羞辱放大到热搜、认出孩子和晚宴合影，女主给女儿盖上外套后熄屏静坐。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S09",
+              "rows": "027–030",
+              "seconds": 7,
+              "shots": 4,
+              "intent": "理事长办公室被媒体电话逼到风暴中心，助理递上短视频，婆婆看见儿媳处境后决定明天亲自去。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S10",
+              "rows": "031–036",
+              "seconds": 8,
+              "shots": 5,
+              "intent": "婆婆在窄巷口下车、踩泥前行，向邻居确认儿媳住处，听到已经三年后脸色沉下。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S11",
+              "rows": "037–040",
+              "seconds": 9,
+              "shots": 2,
+              "intent": "婆婆推门闯入，举手机质问女主算计她、拖累基金会名声，风暴正面落下。",
+              "overlap_actions": [
+                "038"
+              ]
+            },
+            {
+              "segment": "S12",
+              "rows": "041–048",
+              "seconds": 13,
+              "shots": 6,
+              "intent": "女主茫然站起反问，婆婆拍手机施压，抛出每月一亿并冷冷否定她装傻。",
+              "overlap_actions": [
+                "047"
+              ]
+            },
+            {
+              "segment": "S13",
+              "rows": "049–052",
+              "seconds": 7,
+              "shots": 3,
+              "intent": "婆婆亮出三十六笔转账流水，女主看着数字慢慢坐下摇头，否认自己见过这笔钱。",
+              "overlap_actions": [
+                "049"
+              ]
+            },
+            {
+              "segment": "S14",
+              "rows": "053–058",
+              "seconds": 9,
+              "shots": 4,
+              "intent": "又翻出两亿给孙子的转账后，婆婆逼问钱去了哪，女主一句真不知情的反问让两人同时意识到钱去了别处。",
+              "overlap_actions": [
+                "053"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "crazyrich",
+      "title": "Crazy Rich Palsu",
+      "language": "印尼语",
+      "originals": [
+        {
+          "name": "original-1",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/original-1.mp4",
+          "metrics": {
+            "时长": 100.8,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 9.4,
+            "无声秒": 0
+          }
+        },
+        {
+          "name": "original-2",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/original-2.mp4",
+          "metrics": {
+            "时长": 111.6,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 5.2,
+            "无声秒": 0
+          }
+        }
+      ],
+      "versions": [
+        {
+          "id": "A",
+          "name": "线上现状",
+          "how": "现在线上的成片",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/A.mp4",
+          "metrics": {
+            "时长": 193.4,
+            "段数": 19,
+            "场内接缝": 14,
+            "最长镜头": 6.1,
+            "无声秒": 9.0
+          },
+          "judge": {
+            "overall": 3.33,
+            "rhythm": 3,
+            "continuity": 4,
+            "clarity": 5,
+            "performance": 4.33,
+            "speech_sync": 4,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "01:52-02:07 沉默对视与 02:08-03:02 走廊围拍过长，节奏严重拖沓",
+              "00:47 电视混入中文标题，03:09 手机金额数字错误，细节穿帮",
+              "00:35-00:38 远景静止念台词，缺乏边做边说的动态感",
+              "01:55–03:02 签字后对视与出门被围拍严重拖沓，节奏松散",
+              "00:35、01:12 多处台词配远景或静止画面，边做边说感弱",
+              "00:43、01:05 弹幕乱码且00:53突然切服务员画面，破坏连贯性",
+              "01:54-03:00大量无台词对视与围观慢镜，严重拖沓",
+              "00:47屏幕出现中文“征地补偿”字样，穿帮明显",
+              "00:35-00:38与02:48处存在远景干念或声画脱节"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "E",
+          "name": "上一轮最好（E）",
+          "how": "上一轮手工搭的流程：按戏重切 + 看原片笔记，Claude 设计分镜，人工逐段审改",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/E.mp4",
+          "metrics": {
+            "时长": 122.8,
+            "段数": 12,
+            "场内接缝": 7,
+            "最长镜头": 9.0,
+            "无声秒": 2.6
+          },
+          "judge": {
+            "overall": 4.67,
+            "rhythm": 4.67,
+            "continuity": 4,
+            "clarity": 5.67,
+            "performance": 5,
+            "speech_sync": 5,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:08、00:26 暗室与商场背景跳变，00:55-00:58 切入纯灰背景，空间不连贯",
+              "01:23-01:27 签字前中景停顿偏久，整体节奏偏慢",
+              "00:37-00:38、00:52-00:54 多次切电视空镜，说话人不在画内",
+              "00:55–00:58 配角切为纯灰底单人采访式镜头，脱离场景连贯性",
+              "01:07 昏倒时桌子消失且地面现白叉，前后衔接断裂",
+              "01:10–01:48 重生段落反应与签字偏慢，整体节奏拖沓",
+              "00:08与00:26切到商场背景，与暗房直播场景割裂",
+              "00:55-00:58多人纯灰底特写衔接生硬，像独立片段",
+              "01:07-01:09倒地后画外音收尾，节奏偏拖"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "auto-claude",
+          "name": "自动流程 · Claude",
+          "how": "同一套自动流程，除看原片外每一步都用 Claude Opus 5.5",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-claude.mp4",
+          "metrics": {
+            "时长": 105.9,
+            "段数": 13,
+            "场内接缝": 8,
+            "最长镜头": 6.5,
+            "无声秒": 6.6,
+            "无对白镜头占比": 0.55,
+            "模型调用": 37,
+            "流程用时秒": 360
+          },
+          "judge": {
+            "overall": 6,
+            "rhythm": 6,
+            "continuity": 5.67,
+            "clarity": 6.33,
+            "performance": 6,
+            "speech_sync": 5.67,
+            "first": 1,
+            "runs": 3,
+            "problems": [
+              "00:58 主角倒地与反派站位衔接略突兀",
+              "00:43、00:49 切电视画面时说话人短暂出画",
+              "00:58–00:59 桌子突然消失，变成空地白叉摔倒，穿帮明显",
+              "00:06–00:09 开场静态空停且主角背对对手，调度不自然",
+              "01:06–01:25 重生转场出现像素环灯，且内心独白略显拖慢",
+              "00:06-00:09回忆开场静态空镜停顿偏长",
+              "00:27-00:31部分台词存在停顿后再开口的生硬感",
+              "01:15主角身上突然出现斜挎包带，细节不连贯"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–004",
+              "seconds": 6,
+              "shots": 5,
+              "intent": "签字前夕，主角盯着补偿数字突发剧痛，触发闪回",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "005–007",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "闪回开始，进入直播羞辱现场",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S03",
+              "rows": "008–016",
+              "seconds": 15,
+              "shots": 7,
+              "intent": "反派展示租车租房租表证据，自曝十年来把主角当笑料",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S04",
+              "rows": "017–023",
+              "seconds": 12,
+              "shots": 6,
+              "intent": "主角被群嘲压制，试图反问却被反派一句话拍回",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S05",
+              "rows": "024–029",
+              "seconds": 9,
+              "shots": 6,
+              "intent": "大屏放出母亲炸gorengan视频和12亿补偿记录，踩碎主角最后体面",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S06",
+              "rows": "030–036",
+              "seconds": 10,
+              "shots": 7,
+              "intent": "配角轮番补刀，反派甩纸质问，羞辱升至顶点",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S07",
+              "rows": "037–039",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "主角抽搐倒地，无人起身，只剩弹幕和冷判",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S08",
+              "rows": "040–044",
+              "seconds": 8,
+              "shots": 3,
+              "intent": "闪回结束，主角剧痛醒来，VIP厅幻影散去回到签字厅",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S09",
+              "rows": "045–049",
+              "seconds": 6,
+              "shots": 4,
+              "intent": "工作人员再次提示，主角环视确认现实，压住余悸",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S10",
+              "rows": "050–054",
+              "seconds": 16,
+              "shots": 5,
+              "intent": "确认重生，心算净额与底牌，立下改命誓言",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S11",
+              "rows": "055–056",
+              "seconds": 4,
+              "shots": 3,
+              "intent": "签字按印，完成重生后第一个关键动作",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S12",
+              "rows": "057–061",
+              "seconds": 7,
+              "shots": 3,
+              "intent": "走出签字厅被邻居围住要钱，主角低调穿过，独白明确十四天倒计时",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S13",
+              "rows": "062–064",
+              "seconds": 4,
+              "shots": 3,
+              "intent": "母亲炸糕摊前，手机震动到账117亿，母亲一问吊住悬念",
+              "overlap_actions": []
+            }
+          ]
+        },
+        {
+          "id": "auto-gemini",
+          "name": "自动流程 · Gemini（推荐）",
+          "how": "同一套自动流程，每一步都用 Gemini 3.8 Flash；被渠道拦截时换官方 Gemini 3.6 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-gemini.mp4",
+          "metrics": {
+            "时长": 92.6,
+            "段数": 8,
+            "场内接缝": 3,
+            "最长镜头": 6.5,
+            "无声秒": 2.1,
+            "无对白镜头占比": 0.4,
+            "模型调用": 39,
+            "流程用时秒": 448
+          },
+          "judge": {
+            "overall": 6.67,
+            "rhythm": 7,
+            "continuity": 6,
+            "clarity": 6.67,
+            "performance": 6,
+            "speech_sync": 6,
+            "first": 2,
+            "runs": 3,
+            "problems": [
+              "00:43-00:47 服务员与橙衣女突然切入，空间衔接生硬",
+              "00:51-00:52 主角晕倒在桌下画面偏暗，转场略显突兀",
+              "00:24、00:50 主角双眼异常发红，观感略显违和",
+              "00:43 嘲讽时突然走进端盘子的服务员，干扰画面专注度",
+              "00:06–00:10 开场对峙远景偏长，台词冲击力稍弱",
+              "00:06-00:10大远景念台词，说话人神态和口型不够清晰",
+              "00:43-00:45服务员突然走入直播房间，略显突兀",
+              "01:12主角衣服上凭空多出包带，存在轻微穿帮"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–005",
+              "seconds": 6,
+              "shots": 4,
+              "intent": "交代村公所签字背景，工作人员催促报账，主角盯着120亿巨额数字突发眩晕触发闪回。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "006–018",
+              "seconds": 17,
+              "shots": 5,
+              "intent": "直播间内带头嘲讽者晒出租车租房单据，将主角的装富体面逐一拆穿羞辱。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S03",
+              "rows": "019–030",
+              "seconds": 20,
+              "shots": 6,
+              "intent": "主角忍无可忍质问十年交情，被带头嘲讽者无情嘲讽并大屏曝光其卖炸糕的母亲与120亿征地来源。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S04",
+              "rows": "031–040",
+              "seconds": 10,
+              "shots": 5,
+              "intent": "众人轮番嘲笑并甩纸打脸，逼得主角急火攻心抽搐倒地受尽羞辱。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S05",
+              "rows": "041–050",
+              "seconds": 15,
+              "shots": 6,
+              "intent": "主角剧烈惊醒回到签字现场，在工作人员的催促与四周环视中确认自己重生回到签字日。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S06",
+              "rows": "051–056",
+              "seconds": 14,
+              "shots": 4,
+              "intent": "主角算清117亿净到账底牌，下定决意不再求认可，迅速签字按手印落定。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S07",
+              "rows": "057–061",
+              "seconds": 6,
+              "shots": 2,
+              "intent": "主角走出村公所漠视索要钱财的邻居，暗下十四天后真正拥有一切的决心。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S08",
+              "rows": "062–064",
+              "seconds": 4,
+              "shots": 3,
+              "intent": "主角在母亲摊前收到117亿到账通知，母亲无意询问拉起下集悬念。",
+              "overlap_actions": []
+            }
+          ]
+        },
+        {
+          "id": "auto-deepseek",
+          "name": "自动流程 · DeepSeek",
+          "how": "同一套自动流程，除看原片外每一步都用 DeepSeek V4.1 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/crazyrich/auto-deepseek.mp4",
+          "metrics": {
+            "时长": 93.7,
+            "段数": 11,
+            "场内接缝": 6,
+            "最长镜头": 6.4,
+            "无声秒": 0,
+            "无对白镜头占比": 0.45,
+            "模型调用": 19,
+            "流程用时秒": 260
+          },
+          "judge": {
+            "overall": 5.67,
+            "rhythm": 6.33,
+            "continuity": 4.33,
+            "clarity": 5.33,
+            "performance": 5,
+            "speech_sync": 6,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:18-00:19 主角看拆穿材料时面带微笑，表演情绪错位",
+              "00:13-00:18 桌面跳变，00:34、00:41 主角与嘲讽者同坐商场，空间穿帮",
+              "00:51 倒地镜头切得过快，动作未交代完整",
+              "00:24–00:27 桌面桌布与环境频繁跳变，空间连贯性差",
+              "00:18–00:19 被羞辱时主角突兀微笑递纸，情绪表演错位",
+              "00:34、00:41 围观男女突然坐到主角身旁，站位不连贯",
+              "00:19主角被揭穿时突兀微笑，表演跳戏",
+              "00:34与00:41主角座位闪现到红衣女旁，空间穿帮",
+              "00:50-00:51倒地转场过快且画面略显混乱"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–004",
+              "seconds": 5,
+              "shots": 3,
+              "intent": "村公所签字桌前，工作人员 把笔摆到签名处并宣布十四天到账；主角 盯着补偿清单上的 Rp12 miliar，太阳穴突跳、右手按住前额，画面剧烈晃动，直接坠向闪回。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "005–011",
+              "seconds": 8,
+              "shots": 4,
+              "intent": "闪回切入商场VIP厅直播现场，弹幕刷过；带头嘲讽者 抖开一叠打印件，逐条点破白车是租的、房子是租的、表是假货。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S03",
+              "rows": "012–020",
+              "seconds": 14,
+              "shots": 7,
+              "intent": "主角 抠着桌沿一句不接；带头嘲讽者 笑说从第一年就在收集黑料、只把他当笑料，众人哄笑中 主角 喉咙一动、挪椅半寸，终于抬头低声反问十年为何从没带他做一个项目。",
+              "overlap_actions": [
+                "019"
+              ]
+            },
+            {
+              "segment": "S04",
+              "rows": "021–023",
+              "seconds": 5,
+              "shots": 3,
+              "intent": "带头嘲讽者 笑出声，冷答“你不是那个人，你是租的，租的人不会被带”；主角 拳头抵桌、指尖发白。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S05",
+              "rows": "024–030",
+              "seconds": 11,
+              "shots": 6,
+              "intent": "大屏放出母亲在油锅前翻 gorengan 的视频，带头嘲讽者 指屏嘲问“这是你妈吧”；再切 Rp12 miliar 征地记录，点破钱来自土地不是生意，主角旧相识 补刀旧情，围攻升级。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S06",
+              "rows": "031–039",
+              "seconds": 9,
+              "shots": 6,
+              "intent": "大屏再放 主角母亲 旧视频，众人跟笑、围观者 与 另一名围观者 补刀；带头嘲讽者 把纸甩到 主角 脸上逼问“我看错了吗”，主角 抽搐着从椅子滑到地上，无人起身，只剩歪斜地板、椅脚和弹幕，画外一句“这才是真的你”收束。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S07",
+              "rows": "040–044",
+              "seconds": 9,
+              "shots": 3,
+              "intent": "闪回结束，主角 抓住自己的头发、剧烈喘息睁眼，心里确认刚在商场被直播看光、十年伪装一次直播全毁；VIP 厅的灯与人化成白影散去，露出转着的吊扇和米黄墙。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S08",
+              "rows": "045–050",
+              "seconds": 9,
+              "shots": 4,
+              "intent": "工作人员 把笔摆正指签名处说款会打进账户，主角 环视签字厅——lurah 打电话、村民举手机、吊扇在转——确认自己真回到签字日，看自己发抖的手，闭眼两秒。",
+              "overlap_actions": [
+                "045"
+              ]
+            },
+            {
+              "segment": "S09",
+              "rows": "051–056",
+              "seconds": 13,
+              "shots": 4,
+              "intent": "主角 视线扫过 Rp12 miliar、2,5% 税、hibah 和打印户名，心算净额 11,7 miliar，确认地是 长辈 的 hibah、已在自己名下；他把发抖的手握成拳，一字一句立誓这次不解释、不求认可、要真正拥有，然后签字按印，工作人员 收起文件点头。",
+              "overlap_actions": [
+                "051"
+              ]
+            },
+            {
+              "segment": "S10",
+              "rows": "057–061",
+              "seconds": 6,
+              "shots": 4,
+              "intent": "主角 推门出院坝，十几部手机围上来七嘴八舌问数目、要分钱；他不抬头只点一下头，穿过人群走向摩托，心里数着十四天后到账就自己买、不再租。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S11",
+              "rows": "062–064",
+              "seconds": 4,
+              "shots": 3,
+              "intent": "母亲家的院子里，母亲 站在炸糕推车后翻油锅，主角 蹲在推车旁，手机一震，特写通知显示 117 亿到账；母亲头也不抬地问“Duit apa?”，把悬念吊住。",
+              "overlap_actions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "月神",
+      "title": "月神归来：族群不认你",
+      "language": "英语",
+      "originals": [
+        {
+          "name": "original-1",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/original-1.mp4",
+          "metrics": {
+            "时长": 119.7,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 7.1,
+            "无声秒": 0
+          }
+        },
+        {
+          "name": "original-2",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/original-2.mp4",
+          "metrics": {
+            "时长": 152.1,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 12.7,
+            "无声秒": 0
+          }
+        }
+      ],
+      "versions": [
+        {
+          "id": "A",
+          "name": "线上现状",
+          "how": "现在线上的成片",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/A.mp4",
+          "metrics": {
+            "时长": 174.7,
+            "段数": 17,
+            "场内接缝": 15,
+            "最长镜头": 8.9,
+            "无声秒": 2.3
+          },
+          "judge": {
+            "overall": 4,
+            "rhythm": 4,
+            "continuity": 3.67,
+            "clarity": 4,
+            "performance": 5,
+            "speech_sync": 4,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:44 与 01:00 等处停顿过长，整体拖沓",
+              "01:30–01:48 递单与查验顺序错乱并重复",
+              "02:28 出现画面水印，02:30 掀桌布后餐桌消失",
+              "00:44-01:05 多处人物干站停顿导致节奏拖沓",
+              "01:28-01:45 递收据与管家震惊的桥段重复错乱",
+              "02:28-02:30 画面出现数字水印且掀桌布后餐桌消失",
+              "00:44 静默对视过长，整体节奏偏慢。",
+              "01:29 递单与念单重复，01:49 台词倒置。",
+              "02:28 画面现多余数字标号，02:30 餐桌凭空消失。"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "E",
+          "name": "上一轮最好（E）",
+          "how": "上一轮手工搭的流程：按戏重切 + 看原片笔记，Claude 设计分镜，人工逐段审改",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/E.mp4",
+          "metrics": {
+            "时长": 170.0,
+            "段数": 15,
+            "场内接缝": 13,
+            "最长镜头": 7.1,
+            "无声秒": 0
+          },
+          "judge": {
+            "overall": 5,
+            "rhythm": 4.67,
+            "continuity": 4,
+            "clarity": 5,
+            "performance": 5,
+            "speech_sync": 4.67,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:50 红裙女坐下吵架的调度显拖沓",
+              "01:24 与 01:39 管家与宾客身份及服装混淆",
+              "02:47 无前摇直接切出女主挨耳光反应",
+              "01:24 管家台词对应画面切给了其他宾客",
+              "01:35-01:45 管家服装突变并坐上餐桌导致人物混乱",
+              "多处镜头衔接存在明显停顿再开口现象",
+              "00:50 红衣女突然瞬移坐到餐桌前，空间不连贯。",
+              "01:35 管家服装与位置突变，前后衔接生硬。",
+              "01:48 远景念台词且停顿偏多，节奏拖沓。"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "auto-claude",
+          "name": "自动流程 · Claude",
+          "how": "同一套自动流程，除看原片外每一步都用 Claude Opus 5.5",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-claude.mp4",
+          "metrics": {
+            "时长": 111.4,
+            "段数": 6,
+            "场内接缝": 4,
+            "最长镜头": 5.7,
+            "无声秒": 0,
+            "无对白镜头占比": 0.59,
+            "模型调用": 26,
+            "流程用时秒": 326
+          },
+          "judge": {
+            "overall": 6.33,
+            "rhythm": 7,
+            "continuity": 6,
+            "clarity": 6.33,
+            "performance": 6,
+            "speech_sync": 6,
+            "first": 1,
+            "runs": 3,
+            "problems": [
+              "00:35–00:40 对话剪辑过快且口型与镜头错位",
+              "01:40 掀桌布后背景餐桌仍铺着桌布",
+              "01:50 结尾台词未说完即戛然而止",
+              "00:36-00:40 对话切镜过快且声画错位",
+              "01:39-01:40 掀桌布后背景餐桌复原穿帮",
+              "01:50 结尾台词未说完被生硬截断",
+              "00:35 对话切镜偏快，略显仓促。",
+              "01:31 远景群像念台词，说话人不够明显。",
+              "01:40 掀桌布后背景酒杯与木盒复原。"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–018",
+              "seconds": 22,
+              "shots": 16,
+              "intent": "奢华宴会开场，宾客祝酒庆祝女主生日与奖学金，建立喜庆氛围与十二使徒杯的高额保险价值",
+              "overlap_actions": [
+                "003",
+                "004",
+                "005",
+                "009",
+                "010",
+                "012",
+                "013"
+              ]
+            },
+            {
+              "segment": "S02",
+              "rows": "019–040",
+              "seconds": 20,
+              "shots": 19,
+              "intent": "红衣女闯入羞辱全场为租客并命令离开，女主从主位站出对峙，族人低头，祝酒人欲动被女主眼神按住",
+              "overlap_actions": [
+                "020",
+                "021",
+                "023",
+                "026",
+                "027",
+                "028",
+                "031",
+                "032",
+                "037",
+                "038",
+                "039"
+              ]
+            },
+            {
+              "segment": "S03",
+              "rows": "041–073",
+              "seconds": 28,
+              "shots": 22,
+              "intent": "女主亮出预订单证明付费合法，管家当众确认后被红衣女以父亲身份压制，管家认命退让",
+              "overlap_actions": [
+                "043",
+                "045",
+                "046",
+                "047",
+                "048",
+                "049",
+                "054",
+                "056",
+                "057",
+                "058",
+                "059",
+                "060",
+                "061",
+                "067",
+                "068",
+                "069",
+                "070"
+              ]
+            },
+            {
+              "segment": "S04",
+              "rows": "074–087",
+              "seconds": 24,
+              "shots": 10,
+              "intent": "女主内心权衡后拒绝退让，甩开劝阻者劝阻，当众邀请宾客继续用餐以不给红衣女面子",
+              "overlap_actions": [
+                "076",
+                "077",
+                "078",
+                "081",
+                "082",
+                "084",
+                "085"
+              ]
+            },
+            {
+              "segment": "S05",
+              "rows": "088–094",
+              "seconds": 6,
+              "shots": 5,
+              "intent": "红衣女暴走掀翻餐桌，十二使徒杯从木匣甩出砸碎满地，女主护住宾客后低头看清碎片并点出百万保额",
+              "overlap_actions": [
+                "088",
+                "090",
+                "091",
+                "092",
+                "093"
+              ]
+            },
+            {
+              "segment": "S06",
+              "rows": "095–102",
+              "seconds": 11,
+              "shots": 6,
+              "intent": "女主跨过碎晶要求道歉，红衣女轻蔑拒绝并当众甩钱到她脸上羞辱",
+              "overlap_actions": [
+                "097",
+                "099",
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "auto-gemini",
+          "name": "自动流程 · Gemini（推荐）",
+          "how": "同一套自动流程，每一步都用 Gemini 3.8 Flash；被渠道拦截时换官方 Gemini 3.6 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-gemini.mp4",
+          "metrics": {
+            "时长": 124.8,
+            "段数": 12,
+            "场内接缝": 10,
+            "最长镜头": 8.9,
+            "无声秒": 0,
+            "无对白镜头占比": 0.39,
+            "模型调用": 25,
+            "流程用时秒": 606
+          },
+          "judge": {
+            "overall": 6.67,
+            "rhythm": 6.67,
+            "continuity": 6,
+            "clarity": 6.67,
+            "performance": 6,
+            "speech_sync": 6.33,
+            "first": 2,
+            "runs": 3,
+            "problems": [
+              "00:14 女主起身时背景由门切到壁炉",
+              "01:15 管家服装领结短暂消失",
+              "01:53 掀桌布后背景桌布又重新出现",
+              "01:15-01:21 管家服装短暂变为绿外套",
+              "01:53 掀桌布后背景餐桌及物品复原穿帮",
+              "01:15 管家服装突变，领结消失。",
+              "01:40 远景说话时人物口型不够突出。",
+              "01:53 掀桌布后背景桌面仍保持完好。"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–011",
+              "seconds": 14,
+              "shots": 6,
+              "intent": "建立长厅生日宴的热闹氛围与桌中百万保额的十二使徒杯，祝酒人 敲杯领衔祝酒，祝贺的宾客 盛赞 女主 获名校全额奖学金。",
+              "overlap_actions": [
+                "007",
+                "010"
+              ]
+            },
+            {
+              "segment": "S02",
+              "rows": "012–018",
+              "seconds": 9,
+              "shots": 3,
+              "intent": "女主 起身致谢并轻声带出首次变形前不得远行求学的族规，宾客含笑举杯收束暖场。",
+              "overlap_actions": [
+                "013",
+                "015"
+              ]
+            },
+            {
+              "segment": "S03",
+              "rows": "019–025",
+              "seconds": 6,
+              "shots": 3,
+              "intent": "红衣女 推门强势闯入打断欢笑，轻蔑斥责全桌是周末租客并挥手赶人。",
+              "overlap_actions": [
+                "023"
+              ]
+            },
+            {
+              "segment": "S04",
+              "rows": "026–035",
+              "seconds": 16,
+              "shots": 6,
+              "intent": "女主 上前挡在家人身前亮明母亲提前订厅的事实，红衣女 大笑指点羞辱她全家衣着穷酸。",
+              "overlap_actions": [
+                "032"
+              ]
+            },
+            {
+              "segment": "S05",
+              "rows": "036–044",
+              "seconds": 8,
+              "shots": 4,
+              "intent": "女主 一字一顿咬定已全额付款并眼神按住想出头的 祝酒人，红衣女 嗤笑转身喊管家 赶人。",
+              "overlap_actions": [
+                "036",
+                "038",
+                "043"
+              ]
+            },
+            {
+              "segment": "S06",
+              "rows": "045–052",
+              "seconds": 7,
+              "shots": 4,
+              "intent": "管家 小跑进场向 红衣女 九十度深鞠躬，红衣女 捂鼻嫌弃下令清场，管家 立刻领命。",
+              "overlap_actions": [
+                "047",
+                "048",
+                "049"
+              ]
+            },
+            {
+              "segment": "S07",
+              "rows": "053–066",
+              "seconds": 15,
+              "shots": 6,
+              "intent": "女主 亮出带刷卡小票的全额预订页递给 管家 且不松手，管家 看后脸色发白低语汇报，被 女主 逼着当众念出预订真实有效。",
+              "overlap_actions": [
+                "056",
+                "062",
+                "063"
+              ]
+            },
+            {
+              "segment": "S08",
+              "rows": "067–073",
+              "seconds": 6,
+              "shots": 3,
+              "intent": "红衣女 夺过预订页捏皱甩回 管家 胸前，搬出父亲是俱乐部老板的身份再次下令清场，管家 认命退缩。",
+              "overlap_actions": [
+                "069",
+                "070"
+              ]
+            },
+            {
+              "segment": "S09",
+              "rows": "074–080",
+              "seconds": 11,
+              "shots": 2,
+              "intent": "女主 沉默攥拳、心中默算俱乐部坐落在阿什维尔祖地上的底牌，红衣女 误以为她退缩而逼近指门赶人。",
+              "overlap_actions": [
+                "075",
+                "077",
+                "078"
+              ]
+            },
+            {
+              "segment": "S10",
+              "rows": "081–087",
+              "seconds": 12,
+              "shots": 4,
+              "intent": "劝阻者 上前拉手腕低声劝退，女主 甩开他转身背对 红衣女，当众强硬宣告无人有权赶人并笑着招呼宾客继续用餐。",
+              "overlap_actions": [
+                "082",
+                "084",
+                "085"
+              ]
+            },
+            {
+              "segment": "S11",
+              "rows": "088–094",
+              "seconds": 8,
+              "shots": 4,
+              "intent": "红衣女 彻底破防猛扯桌布掀翻全桌、砸碎丝绒木匣里的十二只立杯，女主 护住宾客后冷静低声点破杯子保额一百万。",
+              "overlap_actions": [
+                "093"
+              ]
+            },
+            {
+              "segment": "S12",
+              "rows": "095–102",
+              "seconds": 12,
+              "shots": 6,
+              "intent": "女主 跨过碎晶正面要求 红衣女 道歉，红衣女 冷笑抽出一捆美金甩在她脸上并羞辱她捡钱。",
+              "overlap_actions": [
+                "097"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "auto-deepseek",
+          "name": "自动流程 · DeepSeek",
+          "how": "同一套自动流程，除看原片外每一步都用 DeepSeek V4.1 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/yueshen/auto-deepseek.mp4",
+          "metrics": {
+            "时长": 160.4,
+            "段数": 22,
+            "场内接缝": 20,
+            "最长镜头": 5.3,
+            "无声秒": 0,
+            "无对白镜头占比": 0.55,
+            "模型调用": 48,
+            "流程用时秒": 437
+          },
+          "judge": {
+            "overall": 4,
+            "rhythm": 4.33,
+            "continuity": 3.33,
+            "clarity": 4,
+            "performance": 4.67,
+            "speech_sync": 4.67,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "01:24 管家脸色异常发灰，01:26 突然插入中文台词",
+              "01:29 画面同时出现两名蓝裙女主，空间位置穿帮",
+              "02:23 掀完桌布后背景桌布又恢复原状",
+              "01:23-01:26 管家面部异常发蓝且突现中文耳语",
+              "01:22-01:32 查验预订凭证的动作逻辑重复",
+              "02:33 掀桌布后餐桌与杯盒复原穿帮",
+              "01:24 管家脸色发青，01:26 突现中文串戏台词。",
+              "01:29 递交预订单情节重复，剪辑混乱。",
+              "02:03 站位跳切，远景台词与画面脱节。"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–004",
+              "seconds": 5,
+              "shots": 4,
+              "intent": "建立长厅宴席与价值百万的十二使徒杯，祝酒人敲杯把全场注意力举起来。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "005–008",
+              "seconds": 5,
+              "shots": 3,
+              "intent": "祝酒人举杯祝酒，宣告女主十八岁生日，全场宾客同时举杯。",
+              "overlap_actions": [
+                "007"
+              ]
+            },
+            {
+              "segment": "S03",
+              "rows": "009–011",
+              "seconds": 7,
+              "shots": 3,
+              "intent": "祝贺的宾客捧杯起身，代表众人称赞女主获得全额奖学金。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S04",
+              "rows": "012–014",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "女主放下餐巾起身，扶桌致谢，准备说出家规。",
+              "overlap_actions": [
+                "013"
+              ]
+            },
+            {
+              "segment": "S05",
+              "rows": "015–018",
+              "seconds": 9,
+              "shots": 3,
+              "intent": "女主轻声解释家族规矩与收获月首变，宾客含笑点头，气氛微沉。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S06",
+              "rows": "019–025",
+              "seconds": 8,
+              "shots": 6,
+              "intent": "红衣女推门闯入，走廊冷光先入，她扫桌撇嘴后辱骂众人是租客并下令滚出去。",
+              "overlap_actions": [
+                "022",
+                "023"
+              ]
+            },
+            {
+              "segment": "S07",
+              "rows": "026–030",
+              "seconds": 5,
+              "shots": 4,
+              "intent": "女主挡到桌端，红衣女大笑抬手指人羞辱，族人低头，女主指节在桌布边收紧。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S08",
+              "rows": "031–035",
+              "seconds": 14,
+              "shots": 4,
+              "intent": "红衣女贴脸羞辱衣着与财力，女主压着火一字一顿反击这是母亲一个月前订的。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S09",
+              "rows": "036–044",
+              "seconds": 10,
+              "shots": 4,
+              "intent": "女主强调费用已付清，红衣女转身叫管家，祝酒人欲出头被女主一个眼神按回。",
+              "overlap_actions": [
+                "040",
+                "043"
+              ]
+            },
+            {
+              "segment": "S10",
+              "rows": "045–052",
+              "seconds": 9,
+              "shots": 4,
+              "intent": "管家小跑入场，对红衣女九十度鞠躬听命，红衣女下令把众人清出去。",
+              "overlap_actions": [
+                "047"
+              ]
+            },
+            {
+              "segment": "S11",
+              "rows": "053–059",
+              "seconds": 8,
+              "shots": 6,
+              "intent": "女主亮出预订页与付款收据，管家凑近细读后喉结动、脸色发白。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S12",
+              "rows": "060–063",
+              "seconds": 4,
+              "shots": 3,
+              "intent": "管家在红衣女耳边低语汇报，红衣女挑眉笑不动，女主冷眼旁观。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S13",
+              "rows": "064–066",
+              "seconds": 8,
+              "shots": 3,
+              "intent": "女主当众要求管家读出来，管家承认预订真实且已全额付清。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S14",
+              "rows": "067–073",
+              "seconds": 8,
+              "shots": 5,
+              "intent": "红衣女夺纸冷笑甩回，宣称父亲拥有俱乐部，管家小声认命确认她是老板女儿。",
+              "overlap_actions": [
+                "069"
+              ]
+            },
+            {
+              "segment": "S15",
+              "rows": "074–079",
+              "seconds": 9,
+              "shots": 3,
+              "intent": "女主沉默蓄力，内心点破俱乐部建在Ashvale土地上，脚不退半步。",
+              "overlap_actions": [
+                "076",
+                "077",
+                "078"
+              ]
+            },
+            {
+              "segment": "S16",
+              "rows": "080–083",
+              "seconds": 7,
+              "shots": 3,
+              "intent": "红衣女发出最后威胁，劝阻者扣住女主手腕低声劝走，被女主甩开。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S17",
+              "rows": "084–087",
+              "seconds": 10,
+              "shots": 3,
+              "intent": "女主甩开劝阻者转身面对宾客，笑着请众人坐下用餐，当众不给红衣女面子。",
+              "overlap_actions": [
+                "085"
+              ]
+            },
+            {
+              "segment": "S18",
+              "rows": "088–094",
+              "seconds": 12,
+              "shots": 5,
+              "intent": "红衣女气到拉翻长桌，十二使徒杯摔碎，女主轻声点出它们保了一百万，把祸反扣给她。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S19",
+              "rows": "095–096",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "女主跨过满地碎晶逼近红衣女，要求她向全场道歉。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S20",
+              "rows": "097–098",
+              "seconds": 4,
+              "shots": 1,
+              "intent": "红衣女抱臂抬下巴嗤笑，反问女主是不是疯了。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S21",
+              "rows": "099–100",
+              "seconds": 4,
+              "shots": 2,
+              "intent": "红衣女从包里抽出一捆现金甩到女主脸上，钞票散落在碎晶和酒渍中。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S22",
+              "rows": "101–102",
+              "seconds": 5,
+              "shots": 3,
+              "intent": "红衣女逼前半步，用“做梦”和“捡起来”继续羞辱，把局面推到下一集反击。",
+              "overlap_actions": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "key": "新娘",
+      "title": "新娘的回合",
+      "language": "英语",
+      "originals": [
+        {
+          "name": "original-1",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/original-1.mp4",
+          "metrics": {
+            "时长": 60.9,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 5.7,
+            "无声秒": 0
+          }
+        }
+      ],
+      "versions": [
+        {
+          "id": "A",
+          "name": "线上现状",
+          "how": "现在线上的成片",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/A.mp4",
+          "metrics": {
+            "时长": 110.5,
+            "段数": 10,
+            "场内接缝": 6,
+            "最长镜头": 7.3,
+            "无声秒": 0
+          },
+          "judge": {
+            "overall": 4,
+            "rhythm": 4,
+            "continuity": 3.67,
+            "clarity": 5,
+            "performance": 4.67,
+            "speech_sync": 4.33,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:50–01:20 走廊与进电梯段落明显拖沓，且出现两次关门（01:15、01:20）的连贯性错误。",
+              "00:39 崩溃倒地时表情接近大笑，情绪表演失真。",
+              "01:28–01:46 通话时屏幕仍停留在来电界面，且未讲完就收起手机，声画脱节。",
+              "00:15 新娘已穿婚纱却在旁改另一件，画面逻辑断层",
+              "01:03-01:20 突切楼梯且电梯门重复关闭两次，节奏拖沓连贯性差",
+              "01:25-01:43 电梯通话多为背影，说话人正脸和口型缺失",
+              "00:50-01:20 走廊至进电梯段落拖沓，中间突兀插入楼梯镜头，且电梯门在01:16和01:20重复关闭",
+              "00:39 倒地崩溃时表情与笑声失真，破坏戏剧情绪",
+              "01:28 通话中手机仍停留在来电接听界面，01:44 对方未说完便收起手机，动作与对话脱节"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "auto-gemini",
+          "name": "自动流程 · Gemini（推荐）",
+          "how": "同一套自动流程，每一步都用 Gemini 3.8 Flash；被渠道拦截时换官方 Gemini 3.6 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xinniang/auto-gemini.mp4",
+          "metrics": {
+            "时长": 71.4,
+            "段数": 6,
+            "场内接缝": 2,
+            "最长镜头": 5.5,
+            "无声秒": 0,
+            "无对白镜头占比": 0.54,
+            "模型调用": 31,
+            "流程用时秒": 542
+          },
+          "judge": {
+            "overall": 6.33,
+            "rhythm": 6.67,
+            "continuity": 5.67,
+            "clarity": 6.33,
+            "performance": 6,
+            "speech_sync": 6,
+            "first": 3,
+            "runs": 3,
+            "problems": [
+              "00:20–00:28 梳妆台材质由大理石突变为红绒布，场景衔接穿帮。",
+              "00:30–00:34 摔倒撕裙到起身跑出走廊剪辑过跳，动作过渡不足。",
+              "00:45 来电界面显示为祝酒人，与实际通话人物及内容矛盾。",
+              "00:21-00:28 402卡片由立式折卡变为塑封平卡，道具穿帮",
+              "00:31-00:33 倒地与起身硬切过快，动作衔接略跳跃",
+              "00:39 电梯口突切婆婆吐槽，短暂打断逃离节奏",
+              "00:28 卡片从立牌突变为透明卡套、桌面从大理石变为红绒布，道具与场景穿帮",
+              "00:39 走廊逃离中突兀切回宴会厅母亲发言，空间衔接生硬",
+              "00:45 电梯来电显示为祝酒人，但对话内容明显是家人，人物关系混淆"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–006",
+              "seconds": 14,
+              "shots": 4,
+              "intent": "婚礼大厅祝酒人体面祝酒实则羞辱，走廊偷拍者偷拍直播。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S02",
+              "rows": "007–013",
+              "seconds": 14,
+              "shots": 5,
+              "intent": "新娘套房内婚纱改缝受阻，挑衅者闯入留下402房卡贴耳挑衅离去。",
+              "overlap_actions": [
+                "009"
+              ]
+            },
+            {
+              "segment": "S03",
+              "rows": "014–020",
+              "seconds": 6,
+              "shots": 3,
+              "intent": "新娘看清房卡后崩溃撕裙哭嚎，随后冷静收起房卡提裙出门。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S04",
+              "rows": "021–031",
+              "seconds": 10,
+              "shots": 6,
+              "intent": "新娘提着撕破的婚纱顶着闪光灯与婆婆的嘲讽走入电梯，眼神由湿转硬。",
+              "overlap_actions": [
+                "023"
+              ]
+            },
+            {
+              "segment": "S05",
+              "rows": "032–039",
+              "seconds": 23,
+              "shots": 6,
+              "intent": "新娘在电梯内接父亲电话，得知合同被抢、家宅难保且已被盯梢。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S06",
+              "rows": "040–043",
+              "seconds": 4,
+              "shots": 4,
+              "intent": "新娘摘下手镯收好，看着电梯门上的倒影，按住402房卡下定决心。",
+              "overlap_actions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "虾价",
+      "title": "Harga Sekilo Udang（每公斤虾的价）",
+      "language": "印尼语",
+      "originals": [
+        {
+          "name": "original-1",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/original-1.mp4",
+          "metrics": {
+            "时长": 88.8,
+            "段数": "",
+            "场内接缝": "",
+            "最长镜头": 3.7,
+            "无声秒": 0
+          }
+        }
+      ],
+      "versions": [
+        {
+          "id": "A",
+          "name": "线上现状",
+          "how": "现在线上的成片",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/A.mp4",
+          "metrics": {
+            "时长": 126.8,
+            "段数": 12,
+            "场内接缝": 11,
+            "最长镜头": 10.9,
+            "无声秒": 5.7
+          },
+          "judge": {
+            "overall": 4,
+            "rhythm": 4,
+            "continuity": 4,
+            "clarity": 5,
+            "performance": 5,
+            "speech_sync": 4,
+            "first": 0,
+            "runs": 3,
+            "problems": [
+              "00:58和01:52等处停顿过长，人物常先做完动作再开口，节奏拖沓",
+              "01:28出现严重串词，工人画面配了老板台词，01:12说话人也不在画面内",
+              "01:41撕掉的围裙在02:01重新出现，且02:06结尾台词被截断",
+              "01:28 附近台词归属错乱，粉衣女工说出了老板的台词。",
+              "01:41 扯掉围裙后，02:01 再次出现时围裙凭空复原。",
+              "多处节奏拖沓且动作与说话脱节，如 00:58、01:41 先停顿再开口，01:13 说话人不在画面内。",
+              "1:12-1:16说话人不在画面，1:27-1:30出现严重声画错位，老板台词配到闹事者嘴型上。",
+              "节奏明显拖沓，0:58、1:41等多处先做完动作停住再开口，缺乏边做边说的紧凑感。",
+              "1:09台词含糊错乱，2:01已撕掉的围裙又重新穿在身上。"
+            ]
+          },
+          "segments": []
+        },
+        {
+          "id": "auto-gemini",
+          "name": "自动流程 · Gemini（推荐）",
+          "how": "同一套自动流程，每一步都用 Gemini 3.8 Flash；被渠道拦截时换官方 Gemini 3.6 Flash",
+          "url": "https://alg-redraw-1351980869.cos.ap-guangzhou.myqcloud.com/experiments/pacing-20261206/xiajia/auto-gemini.mp4",
+          "metrics": {
+            "时长": 99.5,
+            "段数": 7,
+            "场内接缝": 6,
+            "最长镜头": 10.5,
+            "无声秒": 1.0,
+            "无对白镜头占比": 0.38,
+            "模型调用": 22,
+            "流程用时秒": 443
+          },
+          "judge": {
+            "overall": 6,
+            "rhythm": 6,
+            "continuity": 5.33,
+            "clarity": 6.33,
+            "performance": 6,
+            "speech_sync": 6,
+            "first": 3,
+            "runs": 3,
+            "problems": [
+              "01:24众人离场时多名工人服装瞬间变成同款红衣，明显穿帮",
+              "01:21撕掉的围裙在01:35又穿回身上，前后不连贯",
+              "01:38结尾台词未说完即突然中断",
+              "01:24 附近人物穿帮，离场的多名女工突然统一变成粉衣造型。",
+              "00:13 切全景时粉衣女工位置瞬移，且 01:21 扯掉的围裙在 01:35 又穿回身上。",
+              "01:06 附近老板连续发言时画面切向旁人，说话人缺失。",
+              "0:13人物站位跳切，1:24多人突然撞衫变同款粉衣，1:35已撕掉的围裙又重新出现。",
+              "0:15与1:28附近有短暂干站停顿，1:38结尾台词未说完被硬切。"
+            ]
+          },
+          "segments": [
+            {
+              "segment": "S01",
+              "rows": "001–012",
+              "seconds": 15,
+              "shots": 7,
+              "intent": "闹事女工 扯手套裸手按虾发难，老板 制止却遭她踢凳顶嘴并引发女工集体附和。",
+              "overlap_actions": [
+                "011"
+              ]
+            },
+            {
+              "segment": "S02",
+              "rows": "013–018",
+              "seconds": 12,
+              "shots": 4,
+              "intent": "老板 用计件规则稳住阵脚，闹事女工 冷笑抛出冷库五千一公斤且免手套的高价底牌。",
+              "overlap_actions": [
+                "014"
+              ]
+            },
+            {
+              "segment": "S03",
+              "rows": "019–024",
+              "seconds": 14,
+              "shots": 6,
+              "intent": "闹事女工 按手机算账并抛出五百千预支福利煽动人心，戳中 一名女工 摸出手术排期单泛红眼圈。",
+              "overlap_actions": [
+                "019"
+              ]
+            },
+            {
+              "segment": "S04",
+              "rows": "025–032",
+              "seconds": 16,
+              "shots": 7,
+              "intent": "老板 看到排期单后冷静追问冷库底细，闹事女工 敷衍搪塞并顺势提条件、拿 一名女工 丈夫手术逼宫。",
+              "overlap_actions": [
+                "026",
+                "029"
+              ]
+            },
+            {
+              "segment": "S05",
+              "rows": "033–039",
+              "seconds": 22,
+              "shots": 6,
+              "intent": "老板 站直逐条算账驳回破尾与预支要求，明确当天现结规则并咬死四千工价与戴手套底线。",
+              "overlap_actions": [
+                "033"
+              ]
+            },
+            {
+              "segment": "S06",
+              "rows": "040–046",
+              "seconds": 8,
+              "shots": 6,
+              "intent": "女工沉默放虾表态，闹事女工 扯下围裙摔地喊人出走，众人脱衣踩过围裙离去留下空荡流水作坊。",
+              "overlap_actions": []
+            },
+            {
+              "segment": "S07",
+              "rows": "047–053",
+              "seconds": 12,
+              "shots": 6,
+              "intent": "老板 按亮电子秤硬气重申当天现结，闹事女工 在门口回头指着院里融冰的两百多公斤虾甩出臭巷威胁。",
+              "overlap_actions": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
