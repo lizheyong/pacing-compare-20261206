@@ -109,6 +109,7 @@
     .guide-fixes p + p { margin-top: .45rem; }
     .tag,.recommendation { display: inline-block; padding: .1rem .45rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
     .tag { background: var(--card); color: var(--accent); }
+    .tag + .tag { margin-inline-start: .25rem; }
     .tag.c { color: var(--warning); }
     .guide-table { margin-top: 0; }
     .guide-table th,.guide-table td { text-align: left; vertical-align: top; }
@@ -165,7 +166,7 @@
   </div></header>
   <nav aria-label="实验导航">
     <div class="container tabs" role="tablist" aria-label="实验轮次">
-      <button type="button" id="tab-round-two" role="tab" aria-controls="round-two" aria-selected="true">第二轮：自动流程</button>
+      <button type="button" id="tab-round-two" role="tab" aria-controls="round-two" aria-selected="true">第二轮：自动流程（默认）</button>
       <button type="button" id="tab-holdout" role="tab" aria-controls="holdout" aria-selected="false" tabindex="-1">验证集：两部新剧</button>
       <button type="button" id="tab-round-one" role="tab" aria-controls="round-one" aria-selected="false" tabindex="-1">第一轮实验</button>
     </div>
